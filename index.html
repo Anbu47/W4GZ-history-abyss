@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W4GZ NATURAL COSMOS ABYSS — Bản Mini Hoạt Hình 9 Tầng Sắc Màu Tự Nhiên</title>
+    <!-- Google Fonts with full Vietnamese support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        /* =====================================================================
+           1. SPIRIT CURSOR OVERRIDE & GLOBAL SMOOTHNESS
+           ===================================================================== */
+        @media (hover: hover) and (pointer: fine) {
+            body.spirit-cursor-on,
+            body.spirit-cursor-on *,
+            body.spirit-cursor-on button,
+            body.spirit-cursor-on a,
+            body.spirit-cursor-on input,
+            body.spirit-cursor-on textarea,
+            body.spirit-cursor-on [role="button"] {
+                cursor: none !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #000B29;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Cho phép gõ/chọn chữ trong form (Safari chặn nhập liệu nếu kế thừa user-select:none) */
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Mọi hiệu ứng SVG xoay/phóng quanh tâm của chính hình đó (không phải tâm khung 1440×660) */
+        .sun-bloom, .swallow-wing, .nacreous-wisp, .aurora-curtain-1, .aurora-curtain-2,
+        .pleiades-spike, .nebula-breathe, .slow-spin-cw, .slow-spin-ccw {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .aurora-curtain-1, .aurora-curtain-2 { transform-origin: center bottom; }
+
+        /* Sân khấu chòm sao: chừa chỗ cho thanh header phía trên, thước màu bên trái, thang máy bên phải */
+        .constellation-stage {
+            position: absolute;
+            top: 92px;
+            bottom: 10px;
+            left: clamp(0px, 8vw, 140px);
+            right: clamp(44px, 7vw, 120px);
+        }
+        @media (max-width: 639px) {
+            .constellation-stage { top: 120px; left: 4px; right: 52px; }
+        }
+        /* Màn hình rộng: header + thanh gia phả cao ~160px → đẩy chòm sao xuống dưới */
+        @media (min-width: 768px) {
+            .constellation-stage { top: 150px; }
+        }
+
+
+        /* Each of the 10 Natural Sky-to-Cosmos Chapters is 660px tall (6,600px total) */
+        .sky-chapter {
+            position: relative;
+            width: 100%;
+            height: 660px;
+            overflow: hidden;
+        }
+
+        /* Adaptive Glass HUD (switches subtly when over bright Sunrise/Cloud Line vs Deep Space) */
+        .hud-pill {
+            background: rgba(14, 24, 48, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 32px rgba(2, 12, 36, 0.32);
+            transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+        }
+        body.in-light-sky .hud-pill {
+            background: rgba(255, 250, 246, 0.76);
+            border-color: rgba(22, 34, 56, 0.14);
+            color: #162238;
+            box-shadow: 0 10px 28px rgba(22, 34, 56, 0.10);
+        }
+
+        /* Frosted Modal */
+        .celestial-modal {
+            background: linear-gradient(165deg, rgba(16, 26, 58, 0.94), rgba(6, 13, 36, 0.97));
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid rgba(254, 226, 206, 0.32);
+            box-shadow: 0 28px 80px rgba(0, 5, 20, 0.78);
+        }
+
+
+        /* =====================================================================
+           2. SCENERY ANIMATIONS FOR EACH OF THE 10 NATURAL SKIES
+           ===================================================================== */
+        /* 01 Sunrise: Flapping Swallows + Breathing Morning Sun */
+        .sun-bloom {
+            animation: sunBreath 6.5s ease-in-out infinite;
+        }
+        @keyframes sunBreath {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.07); opacity: 1; }
+        }
+        .swallow-glide-1 {
+            animation: swallowPath1 22s linear infinite;
+        }
+        .swallow-glide-2 {
+            animation: swallowPath2 26s linear infinite 4s;
+        }
+        .swallow-wing {
+            transform-origin: center;
+            animation: wingBeat 0.55s ease-in-out infinite alternate;
+        }
+        @keyframes wingBeat {
+            from { transform: scaleY(1); }
+            to { transform: scaleY(0.32); }
+        }
+        @keyframes swallowPath1 {
+            0% { transform: translate(-12vw, 35px) rotate(-5deg) scale(0.88); opacity: 0; }
+            8% { opacity: 0.88; }
+            50% { transform: translate(48vw, -22px) rotate(-2deg) scale(1); opacity: 0.92; }
+            92% { opacity: 0.88; }
+            100% { transform: translate(112vw, -58px) rotate(-6deg) scale(0.85); opacity: 0; }
+        }
+        @keyframes swallowPath2 {
+            0% { transform: translate(110vw, 48px) scaleX(-1) rotate(-4deg) scale(0.76); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translate(-15vw, -24px) scaleX(-1) rotate(-2deg) scale(0.82); opacity: 0; }
+        }
+
+        /* 02 Cloud Line: Drifting Rose-Lilac Cumulus Clouds */
+        .cloud-drift-slow {
+            animation: cloudDrift 34s ease-in-out infinite alternate;
+        }
+        .cloud-drift-reverse {
+            animation: cloudDrift 40s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes cloudDrift {
+            from { transform: translateX(-28px); }
+            to { transform: translateX(28px); }
+        }
+
+        /* 03 Cruising: Graceful White Sailplane Soaring Across 11 km Sky */
+        .glider-soar {
+            animation: gliderFlight 30s linear infinite;
+        }
+        @keyframes gliderFlight {
+            0% { transform: translate(-18vw, 52px) rotate(-4deg); opacity: 0; }
+            8% { opacity: 0.96; }
+            55% { transform: translate(48vw, -12px) rotate(-2deg); opacity: 1; }
+            92% { opacity: 0.95; }
+            100% { transform: translate(114vw, -64px) rotate(-4deg); opacity: 0; }
+        }
+
+        /* 04 Stratosphere: Shimmering Iridescent Nacreous Clouds */
+        .nacreous-wisp {
+            animation: nacreousShimmer 9s ease-in-out infinite alternate;
+        }
+        @keyframes nacreousShimmer {
+            0% { transform: translateX(-14px) scaleY(0.96); opacity: 0.72; }
+            100% { transform: translateX(16px) scaleY(1.05); opacity: 0.95; }
+        }
+
+        /* 05 Kármán Line: Flowing Emerald-Turquoise Aurora Curtains */
+        .aurora-curtain-1 {
+            animation: auroraWave1 11s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+        .aurora-curtain-2 {
+            animation: auroraWave2 14s ease-in-out infinite alternate-reverse;
+            transform-origin: center bottom;
+        }
+        @keyframes auroraWave1 {
+            0% { transform: skewX(-6deg) scaleY(0.94) translateX(-18px); opacity: 0.68; }
+            100% { transform: skewX(6deg) scaleY(1.08) translateX(18px); opacity: 0.95; }
+        }
+        @keyframes auroraWave2 {
+            0% { transform: skewX(5deg) scaleY(1.04) translateX(12px); opacity: 0.52; }
+            100% { transform: skewX(-5deg) scaleY(0.92) translateX(-16px); opacity: 0.85; }
+        }
+
+        /* 06 Low Orbit: Drifting Golden-Foil Satellite */
+        .satellite-orbit {
+            animation: orbitalDrift 36s linear infinite;
+        }
+        @keyframes orbitalDrift {
+            0% { transform: translate(-14vw, 34px) rotate(-14deg); opacity: 0; }
+            10% { opacity: 0.95; }
+            90% { opacity: 0.95; }
+            100% { transform: translate(112vw, -48px) rotate(8deg); opacity: 0; }
+        }
+
+        /* 10 Edge of Light: gợn sóng ánh sáng đầu tiên */
+        .light-ripple {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: lightRipple 8.1s ease-out infinite;
+            opacity: 0;
+        }
+        @keyframes lightRipple {
+            0% { transform: scale(0.6); opacity: 0.55; }
+            100% { transform: scale(6.5); opacity: 0; }
+        }
+        .first-light-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: glowPulse 5s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            100% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* Bàn tay vẽ: màu loang vào và chuyển động chỉ bắt đầu khi tầng đã vẽ xong */
+        .sketch-scene .sk-fill { opacity: 0; transition: opacity 1.4s ease; }
+        .sky-chapter:not([data-sketched]) .sketch-scene .sk { visibility: hidden; }
+        .sketch-done .sketch-scene .sk-fill { opacity: var(--o, 1); }
+        .sketch-done .scn-drift-a-after { animation: scnDrift var(--dur, 30s) ease-in-out infinite alternate; }
+        .sketch-done .scn-drift-b-after { animation: scnDrift var(--dur, 30s) ease-in-out infinite alternate-reverse; }
+        .sketch-done .scn-breathe-after { transform-box: fill-box; transform-origin: center; animation: scnBreathe 7s ease-in-out infinite alternate; }
+        .sketch-done .scn-spin-after { animation: spin360 90s linear infinite; }
+        .sketch-done .scn-spin-rev-after { animation: spin360 120s linear infinite reverse; }
+        .sketch-done .scn-twinkle-after { transform-box: fill-box; transform-origin: center; animation: scnTwinkle 3.6s ease-in-out infinite alternate; }
+
+        /* Bộ chuyển động chung cho cảnh nền mọi tầng */
+        .scn-drift-a, .scn-drift-b { animation: scnDrift 30s ease-in-out infinite alternate; }
+        .scn-drift-b { animation-direction: alternate-reverse; }
+        @keyframes scnDrift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+        .scn-breathe { transform-box: fill-box; transform-origin: center; animation: scnBreathe 7s ease-in-out infinite alternate; }
+        @keyframes scnBreathe { from { transform: scale(0.94); opacity: 0.85; } to { transform: scale(1.06); opacity: 1; } }
+        .scn-spin { transform-box: fill-box; transform-origin: center; animation: spin360 90s linear infinite; }
+        .scn-spin-rev { transform-box: fill-box; transform-origin: center; animation: spin360 120s linear infinite reverse; }
+        .scn-twinkle { transform-box: fill-box; transform-origin: center; animation: scnTwinkle 3.6s ease-in-out infinite alternate; }
+        @keyframes scnTwinkle { from { opacity: 0.25; transform: scale(0.8); } to { opacity: 1; transform: scale(1.15); } }
+        .scn-comet { opacity: 0; animation: scnComet 11s ease-in infinite; }
+        @keyframes scnComet {
+            0%   { transform: translate(1500px, 60px) rotate(-8.6deg); opacity: 0; }
+            2%   { opacity: 1; }
+            11%  { transform: translate(-80px, 300px) rotate(-8.6deg); opacity: 0; }
+            100% { transform: translate(-80px, 300px) rotate(-8.6deg); opacity: 0; }
+        }
+
+        /* 07 Pleiades: sao băng */
+        .shooting-star {
+            animation: shootingStar 9s ease-in infinite 2s;
+            opacity: 0;
+        }
+        @keyframes shootingStar {
+            0% { transform: translate(560px, 60px); opacity: 0; }
+            3% { opacity: 1; }
+            12% { transform: translate(260px, -50px); opacity: 0; }
+            100% { transform: translate(260px, -50px); opacity: 0; }
+        }
+        .shooting-star-2 { animation: shootingStar2 13s ease-in infinite 6s; }
+        @keyframes shootingStar2 {
+            0% { transform: translate(1300px, 380px); opacity: 0; }
+            3% { opacity: 1; }
+            10% { transform: translate(1080px, 300px); opacity: 0; }
+            100% { transform: translate(1080px, 300px); opacity: 0; }
+        }
+
+        /* 07 Pleiades & 08 Orion: Pulsing Diffraction Spikes & Breathing Nebula */
+        .pleiades-spike {
+            transform-origin: center;
+            animation: starPulse 4.2s ease-in-out infinite alternate;
+        }
+        @keyframes starPulse {
+            0% { transform: scale(0.88); opacity: 0.72; }
+            100% { transform: scale(1.14); opacity: 1; }
+        }
+        .nebula-breathe {
+            transform-origin: center;
+            animation: nebulaBreath 12s ease-in-out infinite alternate;
+        }
+        @keyframes nebulaBreath {
+            0% { transform: scale(0.96) rotate(-1.5deg); opacity: 0.78; }
+            100% { transform: scale(1.05) rotate(1.5deg); opacity: 0.98; }
+        }
+
+        /* 09 Andromeda & 10 Edge of Light Astrolabe Slow Rotation */
+        .slow-spin-cw {
+            transform-origin: center;
+            animation: spin360 68s linear infinite;
+        }
+        .slow-spin-ccw {
+            transform-origin: center;
+            animation: spin360 46s linear infinite reverse;
+        }
+        @keyframes spin360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* =====================================================================
+           3. PARENT-CHILD CONSTELLATION NODES & LINEAGE THREADS
+           ===================================================================== */
+        .lineage-thread {
+            stroke-dasharray: 6 6;
+            animation: threadFlow 18s linear infinite;
+        }
+        @keyframes threadFlow {
+            from { stroke-dashoffset: 240; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .constellation-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 25;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Tên nhánh (và đường chấm nối) chỉ hiện khi chạm/rê vào sao của nhánh hoặc chọn nhánh trên dải */
+        #cosmos-world .branch-header-btn {
+            opacity: 0 !important;
+            pointer-events: none;
+            transform: translate(-50%, 6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #cosmos-world.has-branch-focus .branch-header-btn.branch-active {
+            opacity: 1 !important;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+        .branch-leader { opacity: 0; transition: opacity 0.25s ease; }
+        .branch-svg-group.branch-active .branch-leader { opacity: 0.48; }
+
+        /* Tên ngắn nằm cạnh quả cầu sao */
+        .star-label {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            white-space: nowrap;
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 1.3;
+            padding: 2px 7px;
+            border-radius: 8px;
+            border: 1px solid;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        @media (max-width: 639px) { .star-label { font-size: 9px; padding: 1px 5px; } }
+
+        /* Chỉ quả cầu sao nhận click — nhãn và khoảng trống quanh nó không che sao bên cạnh */
+        .constellation-node { pointer-events: none; }
+        .constellation-node > div.relative { pointer-events: auto; }
+        .constellation-node:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            z-index: 36;
+        }
+
+        .node-halo-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            animation: gentleHalo 3s ease-out infinite;
+            pointer-events: none;
+        }
+        @keyframes gentleHalo {
+            0% { transform: scale(0.86); opacity: 0.72; }
+            100% { transform: scale(1.62); opacity: 0; }
+        }
+
+        /* Spirit Cursor Root & Adaptive Spotlight */
+        #spirit-cursor-root {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            z-index: 9999;
+            will-change: transform;
+        }
+
+        #spirit-aura-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 22;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                circle 230px at var(--mx, 50vw) var(--my, 50vh),
+                rgba(254, 226, 206, 0.18) 0%,
+                rgba(253, 230, 138, 0.08) 42%,
+                rgba(0, 0, 0, 0) 100%
+            );
+        }
+        body.in-light-sky #spirit-aura-overlay {
+            background: radial-gradient(
+                circle 210px at var(--mx, 50vw) var(--my, 50vh),
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(252, 163, 164, 0.14) 48%,
+                rgba(0, 0, 0, 0) 100%
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #051333; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FCA3A4, #64C5FC, #443784, #0D306F);
+            border-radius: 999px;
+        }
+
+        /* =====================================================================
+           4. PARENT-CHILD BRANCH SPOTLIGHT & HIERARCHY BADGES
+           ===================================================================== */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Thanh trượt ngang cho dải 19 nhánh */
+        .branch-scroll {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 2px 0 8px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(252, 163, 164, 0.85) rgba(255, 255, 255, 0.12);
+        }
+        .branch-scroll::-webkit-scrollbar { height: 6px; }
+        .branch-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+        .branch-scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #FEE2CE, #FCA3A4); border-radius: 999px; }
+        body.in-light-sky .branch-scroll::-webkit-scrollbar-track { background: rgba(22, 34, 56, 0.10); }
+        .ribbon-arrow {
+            flex: 0 0 auto;
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+            background: rgba(254, 226, 206, 0.22);
+            border: 1px solid rgba(254, 226, 206, 0.45);
+            transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+        .ribbon-arrow:hover { background: rgba(252, 163, 164, 0.4); transform: scale(1.08); }
+        .ribbon-arrow[disabled] { opacity: 0.25; pointer-events: none; }
+        body.in-light-sky .ribbon-arrow { background: rgba(22, 34, 56, 0.06); border-color: rgba(22, 34, 56, 0.18); }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .branch-svg-group,
+        .branch-dom-item {
+            transition: opacity 0.28s ease, filter 0.28s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dim unrelated constellations when hovering or locking onto a specific Parent-Child Branch */
+        #cosmos-world.has-branch-focus .branch-svg-group:not(.branch-active) {
+            opacity: 0.16;
+        }
+        #cosmos-world.has-branch-focus .branch-dom-item:not(.branch-active) {
+            opacity: 0.22;
+            filter: saturate(0.35);
+        }
+        #cosmos-world.has-branch-focus .branch-svg-group.branch-active {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px rgba(254, 226, 206, 0.85));
+        }
+        #cosmos-world.has-branch-focus .branch-dom-item.branch-active {
+            opacity: 1;
+            z-index: 38;
+        }
+
+        /* Distinct Double-Halo Emblem for Parent Root Star (🌱 GỐC CHA) */
+        .parent-crown-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 9999px;
+            border: 2px dashed rgba(254, 226, 206, 0.92);
+            animation: spin360 18s linear infinite;
+            pointer-events: none;
+        }
+        body.in-light-sky .parent-crown-ring {
+            border-color: rgba(159, 18, 57, 0.72);
+        }
+    </style>
+    <!-- Tailwind CSS v3.4.17 — đã build sẵn (thay cho cdn.tailwindcss.com) -->
+    <style id="tailwind-build">
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Be Vietnam Pro", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"JetBrains Mono", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-left-7{left:-1.75rem}.-left-\[7px\]{left:-7px}.-top-7{top:-1.75rem}.-top-\[7px\]{top:-7px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\/2{top:50%}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.left-3{left:0.75rem}.top-24{top:6rem}.top-\[42\%\]{top:42%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[10000\]{z-index:10000}.z-\[9998\]{z-index:9998}.z-30{z-index:30}.z-\[15\]{z-index:15}.z-\[25\]{z-index:25}.z-\[26\]{z-index:26}.mx-auto{margin-left:auto;margin-right:auto}.-ml-6{margin-left:-1.5rem}.-mt-6{margin-top:-1.5rem}.mb-1{margin-bottom:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1\.5{margin-top:0.375rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-14{height:3.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-\[14px\]{height:14px}.h-full{height:100%}.h-11{height:2.75rem}.h-3{height:0.75rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-\[210px\]{height:210px}.max-h-\[90vh\]{max-height:90vh}.w-12{width:3rem}.w-14{width:3.5rem}.w-3\.5{width:0.875rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[14px\]{width:14px}.w-full{width:100%}.w-11{width:2.75rem}.w-3{width:0.75rem}.w-9{width:2.25rem}.w-\[180px\]{width:180px}.max-w-\[1440px\]{max-width:1440px}.max-w-\[270px\]{max-width:270px}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-\[110px\]{max-width:110px}.max-w-\[160px\]{max-width:160px}.max-w-\[360px\]{max-width:360px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-75{--tw-scale-x:.75;--tw-scale-y:.75;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-1{gap:0.25rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-l{border-left-width:1px}.border-\[\#64C5FC\]\/35{border-color:rgb(100 197 252 / 0.35)}.border-\[\#FCA3A4\]\/45{border-color:rgb(252 163 164 / 0.45)}.border-\[\#FEE2CE\]\/30{border-color:rgb(254 226 206 / 0.3)}.border-\[\#FEE2CE\]\/40{border-color:rgb(254 226 206 / 0.4)}.border-\[\#FEE2CE\]\/45{border-color:rgb(254 226 206 / 0.45)}.border-rose-400\/40{border-color:rgb(251 113 133 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-white\/40{border-color:rgb(255 255 255 / 0.4)}.border-\[\#162238\]\/15{border-color:rgb(22 34 56 / 0.15)}.border-\[\#162238\]\/25{border-color:rgb(22 34 56 / 0.25)}.border-emerald-400\/35{border-color:rgb(52 211 153 / 0.35)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/50{border-color:rgb(255 255 255 / 0.5)}.border-white\/60{border-color:rgb(255 255 255 / 0.6)}.border-white\/70{border-color:rgb(255 255 255 / 0.7)}.border-\[\#FDA4AF\]\/60{border-color:rgb(253 164 175 / 0.6)}.border-\[\#FEE2CE\]\/35{border-color:rgb(254 226 206 / 0.35)}.bg-\[\#020817\]\/70{background-color:rgb(2 8 23 / 0.7)}.bg-\[\#0D1D46\]\/95{background-color:rgb(13 29 70 / 0.95)}.bg-\[\#0E1938\]{--tw-bg-opacity:1;background-color:rgb(14 25 56 / var(--tw-bg-opacity, 1))}.bg-\[\#0E1938\]\/90{background-color:rgb(14 25 56 / 0.9)}.bg-\[\#64C5FC\]\/15{background-color:rgb(100 197 252 / 0.15)}.bg-\[\#FCA3A4\]\/20{background-color:rgb(252 163 164 / 0.2)}.bg-\[\#FCA3A4\]\/25{background-color:rgb(252 163 164 / 0.25)}.bg-\[\#FEE2CE\]\/10{background-color:rgb(254 226 206 / 0.1)}.bg-\[\#FEE2CE\]\/20{background-color:rgb(254 226 206 / 0.2)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/\[0\.06\]{background-color:rgb(255 255 255 / 0.06)}.bg-\[\#162238\]{--tw-bg-opacity:1;background-color:rgb(22 34 56 / var(--tw-bg-opacity, 1))}.bg-\[\#881337\]{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-white\/25{background-color:rgb(255 255 255 / 0.25)}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-\[\#0F1D44\]\/90{background-color:rgb(15 29 68 / 0.9)}.bg-\[\#FCA3A4\]{--tw-bg-opacity:1;background-color:rgb(252 163 164 / var(--tw-bg-opacity, 1))}.bg-\[\#FDE68A\]{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.bg-\[\#FEE2CE\]{--tw-bg-opacity:1;background-color:rgb(254 226 206 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#FEE2CE\]{--tw-gradient-from:#FEE2CE var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 226 206 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#FDD2C7\]{--tw-gradient-to:rgb(253 210 199 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #FDD2C7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#FCA3A4\]{--tw-gradient-to:#FCA3A4 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-px{padding-top:1px;padding-bottom:1px}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pl-2\.5{padding-left:0.625rem}.pr-2{padding-right:0.5rem}.pt-1\.5{padding-top:0.375rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:"Cormorant Garamond", serif}.font-mono{font-family:"JetBrains Mono", monospace}.font-sans{font-family:"Be Vietnam Pro", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[8\.5px\]{font-size:8.5px}.text-\[8px\]{font-size:8px}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-wider{letter-spacing:0.05em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-\[\#162238\]{--tw-text-opacity:1;color:rgb(22 34 56 / var(--tw-text-opacity, 1))}.text-\[\#ABE0FD\]{--tw-text-opacity:1;color:rgb(171 224 253 / var(--tw-text-opacity, 1))}.text-\[\#B7E3FB\]{--tw-text-opacity:1;color:rgb(183 227 251 / var(--tw-text-opacity, 1))}.text-\[\#FCA3A4\]{--tw-text-opacity:1;color:rgb(252 163 164 / var(--tw-text-opacity, 1))}.text-\[\#FEE2CE\]{--tw-text-opacity:1;color:rgb(254 226 206 / var(--tw-text-opacity, 1))}.text-\[\#FEE2CE\]\/80{color:rgb(254 226 206 / 0.8)}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/65{color:rgb(255 255 255 / 0.65)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-white\/95{color:rgb(255 255 255 / 0.95)}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.text-\[\#0F172A\]{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-\[\#FFF1F2\]{--tw-text-opacity:1;color:rgb(255 241 242 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-75{opacity:0.75}.opacity-80{opacity:0.8}.opacity-100{opacity:1}.opacity-85{opacity:0.85}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1)}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.hover\:translate-x-0\.5:hover{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-\[\#FCA3A4\]\/35:hover{background-color:rgb(252 163 164 / 0.35)}.hover\:bg-rose-500\/35:hover{background-color:rgb(244 63 94 / 0.35)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-\[\#FCA3A4\]:focus{--tw-border-opacity:1;border-color:rgb(252 163 164 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-125{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:right-4{right:1rem}.sm\:left-7{left:1.75rem}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:h-10{height:2.5rem}.sm\:h-12{height:3rem}.sm\:h-6{height:1.5rem}.sm\:h-9{height:2.25rem}.sm\:w-10{width:2.5rem}.sm\:w-12{width:3rem}.sm\:w-9{width:2.25rem}.sm\:w-\[228px\]{width:228px}.sm\:max-w-\[168px\]{max-width:168px}.sm\:gap-2{gap:0.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[8\.5px\]{font-size:8.5px}}@media (min-width: 768px){.md\:block{display:block}.md\:inline{display:inline}}@media (min-width: 1280px){.xl\:inline{display:inline}}
+    </style>
+</head>
+<body class="spirit-cursor-on in-light-sky font-sans">
+
+    <!-- =====================================================================
+         1. ADAPTIVE SPIRIT CURSOR ("TINH LINH CẦM ĐÈN SAO = CON TRỎ CHUỘT")
+         ===================================================================== -->
+    <div id="spirit-aura-overlay"></div>
+    <canvas id="spirit-fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[9998]"></canvas>
+
+    <!-- Floating Hover Tooltip attached near Spirit Cursor -->
+    <div id="spirit-tooltip" class="fixed top-0 left-0 z-[10000] pointer-events-none opacity-0 transition-opacity duration-150">
+        <div class="rounded-2xl px-3.5 py-2.5 max-w-[270px] bg-[#0E1938]/90 backdrop-blur-xl border border-[#FEE2CE]/40 text-white shadow-2xl">
+            <div class="flex items-center gap-1.5 font-mono text-[10px] text-[#FEE2CE]">
+                <span id="tt-code" class="font-bold">#90</span>
+                <span>•</span>
+                <span id="tt-date" class="text-[#ABE0FD]">11.10.2026</span>
+            </div>
+            <div id="tt-branch" class="font-mono text-[9px] tracking-wide text-[#FCA3A4] mt-0.5"></div>
+            <div id="tt-title" class="text-xs font-semibold leading-snug mt-0.5 text-white"></div>
+            <div class="font-mono text-[9px] text-[#FEE2CE]/80 mt-1">✦ Bấm để mở Sổ Cái Tinh Tú</div>
+        </div>
+    </div>
+
+    <!-- Con trỏ Bé Sao: tia sáng tại điểm click (0,0) + bé sao chibi bay theo -->
+    <div id="spirit-cursor-root" aria-hidden="true">
+        <!-- Spinning Astrolabe Ring around exact (0,0) click hotspot on interactive hover -->
+        <svg id="spirit-hover-ring" class="absolute -left-7 -top-7 w-14 h-14 opacity-0 scale-75 transition-all duration-200" viewBox="0 0 100 100" fill="none">
+            <g class="slow-spin-cw" style="animation-duration: 14s;">
+                <circle id="spirit-ring-stroke" cx="50" cy="50" r="42" stroke="#FEE2CE" stroke-width="1.8" stroke-dasharray="5 5"/>
+                <circle cx="50" cy="8" r="2.8" fill="#FCA3A4"/>
+                <circle cx="50" cy="92" r="2.8" fill="#64C5FC"/>
+            </g>
+        </svg>
+
+        <!-- Điểm click chính xác (0,0): một tia sáng nhỏ -->
+        <svg id="cursor-spark" class="absolute -left-[7px] -top-[7px] w-[14px] h-[14px] overflow-visible" viewBox="0 0 20 20">
+            <path d="M10 0 Q11.6 8.4 20 10 Q11.6 11.6 10 20 Q8.4 11.6 0 10 Q8.4 8.4 10 0 Z" fill="#FFFFFF" stroke="#162238" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Bé Sao chibi bay theo con trỏ -->
+        <div id="star-buddy" class="absolute left-0 top-0 w-12 h-12 -ml-6 -mt-6" style="will-change: transform;">
+            <svg viewBox="0 0 64 64" class="w-full h-full overflow-visible" style="filter: drop-shadow(0 2px 4px rgba(22, 34, 56, 0.28));">
+                <defs>
+                    <linearGradient id="buddyFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF7E8"/>
+                        <stop offset="60%" stop-color="#FEE2CE"/>
+                        <stop offset="100%" stop-color="#FDD2C7"/>
+                    </linearGradient>
+                </defs>
+                <!-- Viền sticker trắng + viền đậm -->
+                <path id="buddy-body-outer" d="M32 6 L39.6 22.4 L57.4 24.6 L44.3 36.9 L47.7 54.6 L32 45.9 L16.3 54.6 L19.7 36.9 L6.6 24.6 L24.4 22.4 Z"
+                      fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+                <path d="M32 6 L39.6 22.4 L57.4 24.6 L44.3 36.9 L47.7 54.6 L32 45.9 L16.3 54.6 L19.7 36.9 L6.6 24.6 L24.4 22.4 Z"
+                      fill="url(#buddyFill)"/>
+                <!-- Ánh sáng nhỏ trên đầu -->
+                <path d="M27 16 Q29 14 31 15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <!-- Mắt thường (chớp được) -->
+                <g id="buddy-eyes" style="transform-box: fill-box; transform-origin: center;">
+                    <ellipse cx="25.5" cy="31" rx="2.8" ry="3.6" fill="#162238"/>
+                    <ellipse cx="38.5" cy="31" rx="2.8" ry="3.6" fill="#162238"/>
+                    <circle cx="26.5" cy="29.6" r="1.1" fill="#FFFFFF"/>
+                    <circle cx="39.5" cy="29.6" r="1.1" fill="#FFFFFF"/>
+                </g>
+                <!-- Mắt cười ^ ^ khi rê vào ngôi sao -->
+                <g id="buddy-happy-eyes" style="display:none;">
+                    <path d="M22.5 32 Q25.5 27.5 28.5 32" stroke="#162238" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <path d="M35.5 32 Q38.5 27.5 41.5 32" stroke="#162238" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                </g>
+                <!-- Má hồng & miệng -->
+                <ellipse cx="20.5" cy="36.5" rx="3.4" ry="2.1" fill="#FCA3A4" opacity="0.85"/>
+                <ellipse cx="43.5" cy="36.5" rx="3.4" ry="2.1" fill="#FCA3A4" opacity="0.85"/>
+                <path id="buddy-mouth" d="M29.5 36.5 Q32 39.2 34.5 36.5" stroke="#162238" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. TOP FLOATING EDITORIAL BAR
+         ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 py-3 pointer-events-none">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand Title -->
+            <div class="hud-pill rounded-2xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
+                <svg class="w-7 h-4 shrink-0" viewBox="0 0 120 68" fill="none" aria-label="W4GZ">
+                    <path d="M10 12 L42 54 L76 14 M46 28 L68 54 L108 12" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display italic font-bold text-base sm:text-lg leading-none">W4GZ Natural Cosmos Abyss</span>
+                        <span class="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider bg-[#FCA3A4]/25 border border-[#FCA3A4]/45">9 Skies Mini</span>
+                    </div>
+                    <p class="text-[10px] font-mono opacity-75 hidden md:block">one climb, nine skies • Bình Minh Tương Lai (0 m) ↔ Rìa Ánh Sáng 2022 (13.8 B ly)</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto text-[11px] sm:text-xs">
+
+
+                <!-- Reverse Sky Order (01->10 vs 10->01) -->
+                <button onclick="toggleSkyDirection()" class="hud-pill rounded-2xl px-3 py-1.5 font-medium hover:scale-[1.02] transition flex items-center gap-1.5" title="Đảo chiều hành trình thời gian">
+                    <span>⇅</span>
+                    <span id="direction-btn-label">Mới → Cũ (0 m → 13.8B ly)</span>
+                </button>
+
+                <!-- Toggle Spirit Cursor -->
+                <button onclick="toggleSpiritMode()" class="hud-pill rounded-2xl px-3 py-1.5 font-medium hover:scale-[1.02] transition flex items-center gap-1.5">
+                    <span>🧚‍♀️</span>
+                    <span id="spirit-btn-label" class="hidden xl:inline">Tinh Linh: BẬT</span>
+                </button>
+
+                <!-- Auto-Drift Cinema -->
+                <button onclick="toggleAutoDrift()" class="hud-pill rounded-2xl px-3 py-1.5 font-medium hover:scale-[1.02] transition flex items-center gap-1.5">
+                    <span id="autodrift-icon">🎬</span>
+                    <span id="autodrift-label" class="hidden sm:inline">Tự Động Trôi 9 Tầng Trời</span>
+                </button>
+
+                <!-- Toggle Branch Bar -->
+                <button onclick="toggleBranchDrawer()" class="hud-pill rounded-2xl px-3 py-1.5 font-semibold hover:scale-[1.02] transition flex items-center gap-1.5 border border-[#FCA3A4]/45">
+                    <span>🌿</span>
+                    <span id="branch-drawer-label">19 Nhánh: MỞ</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Horizontal Parent-Child Branch Explorer Ribbon -->
+        <div id="branch-ribbon-wrap" class="max-w-[1440px] mx-auto mt-2 pointer-events-auto transition-all duration-300">
+            <div class="hud-pill rounded-2xl px-3 py-2 flex items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider opacity-80 shrink-0 hidden md:inline">🌿 Gia phả nhánh:</span>
+                <button type="button" class="ribbon-arrow" data-dir="-1" onclick="scrollBranchRibbon(-1)" aria-label="Lướt sang trái">‹</button>
+                <div id="branch-ribbon-list" class="branch-scroll flex items-center gap-1.5 overflow-x-auto text-[11px]">
+                    <!-- Populated dynamically with all 19 Parent-Child Branches -->
+                </div>
+                <button type="button" class="ribbon-arrow" data-dir="1" onclick="scrollBranchRibbon(1)" aria-label="Lướt sang phải">›</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. RIGHT-SIDE 10-SKY QUICK ELEVATOR ("ONE CLIMB, TEN SKIES")
+         ===================================================================== -->
+    <nav id="sky-elevator" aria-label="9 Tầng Trời" class="fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-1.5 p-2 rounded-3xl hud-pill pointer-events-auto">
+        <!-- Populated dynamically with the 10 skies and their signature natural swatches -->
+    </nav>
+
+    <!-- Copy HEX / Action Toast -->
+    <div id="natural-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#0D1D46]/95 border border-[#FEE2CE]/45 text-[#FEE2CE] text-xs font-mono shadow-2xl items-center gap-2">
+        <span id="toast-swatch" class="w-3.5 h-3.5 rounded-full border border-white/40 inline-block"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =====================================================================
+         4. CONTINUOUS 10-CHAPTER NATURAL SKY-TO-COSMOS WORLD (6,600px)
+         ===================================================================== -->
+    <main id="cosmos-world" class="relative w-full overflow-hidden">
+        <!-- Ambient Interactive Sky Particles Canvas (Fireflies, Cirrus Dust, Cosmic Stars reacting to Spirit) -->
+        <canvas id="ambient-sky-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+        <!-- Dynamic Mount for the 10 Natural Chapters -->
+        <div id="chapters-mount" class="relative w-full"></div>
+    </main>
+
+    <!-- =====================================================================
+         5. FROSTED-GLASS "SỔ CÁI TINH TÚ" MODAL (WITH SIBLING LINEAGE JUMPER)
+         ===================================================================== -->
+    <div id="star-ledger-modal" class="hidden fixed inset-0 z-50 bg-[#020817]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeStarModal()">
+        <div class="celestial-modal w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-7 text-white space-y-4">
+            <!-- Top Meta Row -->
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <span id="sm-code" class="px-3 py-1 rounded-full bg-[#FEE2CE]/20 text-[#FEE2CE] border border-[#FEE2CE]/45 font-bold">#90</span>
+                    <span id="sm-date" class="px-3 py-1 rounded-full bg-[#64C5FC]/15 text-[#B7E3FB] border border-[#64C5FC]/35">11.10.2026</span>
+                    <span id="sm-sky-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-white/90 text-[11px]">03/10 · Cruising</span>
+                </div>
+                <button onclick="closeStarModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm">✕</button>
+            </div>
+
+            <!-- Title & Parent Branch -->
+            <div>
+                <div id="sm-branch" class="font-mono text-[11px] tracking-wide text-[#FCA3A4]"></div>
+                <h3 id="sm-title" class="font-display italic font-bold text-2xl sm:text-3xl text-white mt-0.5 leading-snug"></h3>
+            </div>
+
+            <!-- Original Historical Record -->
+            <div class="rounded-2xl p-4 bg-white/[0.06] border border-white/15 space-y-1.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B7E3FB]">📜 NGUYÊN VĂN SỬ LIỆU W4GZ</div>
+                <p id="sm-raw" class="whitespace-pre-line text-sm sm:text-base text-white/95 leading-relaxed"></p>
+            </div>
+
+            <!-- Interactive Parent-Child Lineage Sibling Chain -->
+            <div class="space-y-2 pt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/65">🌿 CÁC SỰ KIỆN CÙNG NHÁNH (CHẠM ĐỂ NHẢY TỚI):</div>
+                </div>
+                <div id="sm-siblings" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+
+            <!-- Verification Status -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs font-mono">
+                <span id="sm-audit" class="px-3 py-1 rounded-xl border"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         7. DATA ARCHITECTURE: EXACT 10 NATURAL SKIES + 18 PARENT-CHILD CHAINS
+         ===================================================================== -->
+    <script>
+        // EXACT 10 NATURAL SKY-TO-COSMOS PALETTES (DO NOT ALTER HEX STOPS)
+        const NATURAL_SKIES = [
+            {
+                key: 'sunrise',
+                indexLabel: '01/09',
+                altitude: '0 m',
+                meta: '15 °C · 1 atm · 100% air',
+                enName: 'Sunrise',
+                viName: 'Bình Minh Tương Lai · 2027 → ∞',
+                cssVar: '--altitude-0m',
+                stops: ['#FEE2CE', '#FDD2C7', '#FCA3A4', '#E78DA5'],
+                swatchBadge: '#FCA3A4',
+                isLight: true
+            },
+            {
+                key: 'cloudline',
+                indexLabel: '02/09',
+                altitude: '2 km',
+                meta: '2 °C · 0.78 atm · 80% air',
+                enName: 'Cloud Line',
+                viName: 'Tầng Mây Hồng · W4GZ Hub & chess4genz',
+                cssVar: '--altitude-2km',
+                stops: ['#B7E3FB', '#ABE0FD', '#B7CAFA', '#E4C3EA'],
+                swatchBadge: '#B7CAFA',
+                isLight: true
+            },
+            {
+                key: 'cruising',
+                indexLabel: '03/09',
+                altitude: '11 km',
+                meta: '-56 °C · 0.22 atm · 25% air',
+                enName: 'Cruising',
+                viName: 'Tầng Trời Xanh · chinese4genz, english4genz & japanese4genz',
+                cssVar: '--altitude-11km',
+                stops: ['#64C5FC', '#59BEFD', '#4B9EF4', '#3A86EB'],
+                swatchBadge: '#4B9EF4',
+                isLight: false
+            },
+            {
+                key: 'stratosphere',
+                indexLabel: '04/09',
+                altitude: '50 km',
+                meta: '-2 °C · 0.001 atm · 0.1% air',
+                enName: 'Stratosphere',
+                viName: 'Tầng Bình Lưu · storytelling4genz & poetry4genz',
+                cssVar: '--altitude-50km',
+                stops: ['#6F96F0', '#628DEC', '#626ACE', '#4854B7'],
+                swatchBadge: '#626ACE',
+                isLight: false
+            },
+            {
+                key: 'karman',
+                indexLabel: '05/09',
+                altitude: '100 km',
+                meta: '-90 °C · ~0 atm · aurora',
+                enName: 'Kármán Line',
+                viName: 'Ranh Giới Cực Quang · Manifesto, Lớp Học & W4GZ Learn',
+                cssVar: '--altitude-100km',
+                stops: ['#21569E', '#174A8D', '#123E82', '#0D306F'],
+                swatchBadge: '#21569E',
+                isLight: false
+            },
+            {
+                key: 'loworbit',
+                indexLabel: '06/09',
+                altitude: '400 km',
+                meta: '-157 °C · 0 atm · 7.66 km/s',
+                enName: 'Low Orbit',
+                viName: 'Quỹ Đạo Rạng Đông · movie4genz, drawing4genz & các kênh -4genz',
+                cssVar: '--altitude-400km',
+                stops: ['#1C458E', '#113B7D', '#122D6A', '#0E235E'],
+                swatchBadge: '#1C458E',
+                isLight: false
+            },
+            {
+                key: 'pleiades',
+                indexLabel: '07/09',
+                altitude: '444 ly',
+                meta: 'M45 · 1,000 stars · cluster',
+                enName: 'Pleiades',
+                viName: 'Cụm Sao Thất Nữ · camping4genz & challenge4genz',
+                cssVar: '--altitude-444ly',
+                stops: ['#443784', '#322B71', '#252266', '#1C1B5A'],
+                swatchBadge: '#443784',
+                isLight: false
+            },
+            {
+                key: 'andromeda',
+                indexLabel: '08/09',
+                altitude: '2.5 M ly',
+                meta: 'M31 · 1 T stars · galaxy',
+                enName: 'Andromeda',
+                viName: 'Thiên Hà Tiên Nữ · Server Discord & Định Danh W4GZ',
+                cssVar: '--altitude-2.5mly',
+                stops: ['#283167', '#19234F', '#0A1845', '#061242'],
+                swatchBadge: '#283167',
+                isLight: false
+            },
+            {
+                key: 'edgeoflight',
+                indexLabel: '09/09',
+                altitude: '13.8 B ly',
+                meta: 'CMB · 2.7 K · first light',
+                enName: 'Edge of Light',
+                viName: 'Rìa Ánh Sáng Đầu Tiên · Khởi Nguyên 2022, Thuở Sơ Khai, Hội Ngộ & Hà Nội',
+                cssVar: '--altitude-13.8bly',
+                stops: ['#0D1D46', '#051333', '#02102F', '#000B29'],
+                swatchBadge: '#0D1D46',
+                isLight: false
+            }
+        ];
+
+        // PARENT-CHILD CONSTELLATION CLUSTERS & MILESTONES ACROSS ALL 10 SKIES
+        const CONSTELLATION_BRANCHES = [
+ {
+  "branchId": "w4gz-hub",
+  "skyKey": "cloudline",
+  "name": "🏠 W4GZ Hub",
+  "lineColor": "#2B4C7E",
+  "labelPos": {
+   "x": 45.9,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "62",
+    "code": "#62",
+    "x": 24.3,
+    "y": 78.0,
+    "date": "03.06.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "W4GZ Hub xuất hiện",
+    "raw": "3.6: Hub xuất hiện",
+    "short": "W4GZ Hub"
+   },
+   {
+    "id": "63",
+    "code": "#63",
+    "x": 32.9,
+    "y": 67.6,
+    "date": "08.06.2026",
+    "role": "",
+    "title": "Phụ lục Manifesto: W4GZ Hub Charter",
+    "raw": "8/6: Bổ sung phụ lục Manifesto - W4GZ Hub Charter",
+    "short": "Hub Charter"
+   },
+   {
+    "id": "64",
+    "code": "#64",
+    "x": 41.6,
+    "y": 57.2,
+    "date": "11.06.2026",
+    "role": "",
+    "title": "Các đội nhóm xung phong dựng Hub",
+    "raw": "11.6: Một số đội nhóm xung phong lên hỗ trợ Hub: Sắp xếp đồ đạc, sơn tường, dọn dẹp rác",
+    "short": "Dựng Hub"
+   },
+   {
+    "id": "84",
+    "code": "#84",
+    "x": 50.2,
+    "y": 46.8,
+    "date": "12.09.2026",
+    "role": "",
+    "title": "Hub Private Dinner: Tiền Trạm",
+    "raw": "12.9: Hub Private Dinner: Tiền Trạm",
+    "short": "Tiền Trạm"
+   },
+   {
+    "id": "85",
+    "code": "#85",
+    "x": 58.8,
+    "y": 36.4,
+    "date": "14.09.2026",
+    "role": "",
+    "title": "Nội quy & quy cách sống W4GZ Hub",
+    "raw": "14.9: Nội quy và quy cách sống W4GZ Hub",
+    "short": "Nội quy Hub"
+   },
+   {
+    "id": "88",
+    "code": "#88",
+    "x": 67.4,
+    "y": 26.0,
+    "date": "26.09.2026",
+    "role": "",
+    "title": "Hub Launching: Chess – Ký Họa – Tiếng Hán",
+    "raw": "26.09: Hub Launching: Chess - Ký Họa - Tiếng Hán ra mắt",
+    "short": "Hub Launching"
+   }
+  ]
+ },
+ {
+  "branchId": "chess4genz",
+  "skyKey": "cloudline",
+  "name": "♟️ chess4genz",
+  "lineColor": "#5B3E82",
+  "labelPos": {
+   "x": 80.4,
+   "y": 5
+  },
+  "connectToId": "88",
+  "nodes": [
+   {
+    "id": "59",
+    "code": "#59",
+    "x": 80.4,
+    "y": 74,
+    "date": "18.05.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Kênh Chess có hoạt động đầu tiên",
+    "raw": "18.5: Chess channel bắt đầu có hoạt động đầu tiên",
+    "short": "Chess4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "chinese4genz",
+  "skyKey": "cruising",
+  "name": "🀄 chinese4genz",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 37.2,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "40",
+    "code": "#40",
+    "x": 23.4,
+    "y": 78.0,
+    "date": "22.03.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Chinese4GenZ buổi đầu tiên",
+    "raw": "22.3: Chinese4GenZ chạy buổi đầu tiên",
+    "short": "Chinese4GenZ"
+   },
+   {
+    "id": "49",
+    "code": "#49",
+    "x": 30.4,
+    "y": 65.0,
+    "date": "20.04.2026",
+    "role": "",
+    "title": "Chinese4GenZ xong Phase 1 – đọc chuẩn bính âm",
+    "raw": "20.4: Chinese4GenZ kết thúc phase 1, cả lớp học được bản bính âm chuẩn, biết đọc tiếng Trung.",
+    "short": "Phase 1 – Bính âm"
+   },
+   {
+    "id": "57",
+    "code": "#57",
+    "x": 37.2,
+    "y": 52.0,
+    "date": "10.05.2026",
+    "role": "",
+    "title": "Chinese4GenZ Phase 2 – mục tiêu HSK1",
+    "raw": "10.5: Chinese4GenZ chạy phase 2, mục tiêu học hết HSK1. Số lượng người tham gia học giảm đáng kể. Tuy nhiên có sự xuất hiện của một vài gương mặt mới, những thành viên tỏa sáng với lực học siêu nhanh, bắt kịp tiến độ lớp.",
+    "short": "Phase 2 – HSK1"
+   },
+   {
+    "id": "81",
+    "code": "#81",
+    "x": 44.1,
+    "y": 39.0,
+    "date": "21.08.2026",
+    "role": "",
+    "title": "Chinese4GenZ học offline đầu tiên (4 người, HCM)",
+    "raw": "22.08: Chinese4GenZ học offline buổi đầu tiên với 4 thành viên tại HCM.",
+    "short": "Học offline HCM",
+    "dateNote": "🗓️ Ngày theo w4gz.com/history (Excel ghi 22.08)"
+   },
+   {
+    "id": "90",
+    "code": "#90",
+    "x": 51.0,
+    "y": 26.0,
+    "date": "11.10.2026",
+    "role": "",
+    "title": "Chinese4GenZ tổng kết Phase 2 – xong sách HSK1",
+    "raw": "11.10: Chinese4GenZ tổng kết Phase 2. Lớp học xong sách HSK1.",
+    "short": "Xong HSK1"
+   }
+  ]
+ },
+ {
+  "branchId": "english4genz",
+  "skyKey": "cruising",
+  "name": "🦉 english4genz",
+  "lineColor": "#FFFFFF",
+  "labelPos": {
+   "x": 64.8,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "43",
+    "code": "#43",
+    "x": 59.7,
+    "y": 78.0,
+    "date": "11.04.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "English4GZ nâng cấp từ thread thành channel",
+    "raw": "11.04: Tiền thân là Thread Englis4GZ (12,11.2025) -> Nâng cấp thành channel",
+    "short": "English4GZ"
+   },
+   {
+    "id": "47",
+    "code": "#47",
+    "x": 70.0,
+    "y": 26.0,
+    "date": "18.04.2026",
+    "role": "",
+    "title": "English4GenZ đọc Harry Potter hàng tuần",
+    "raw": "18.4: Tái cấu trúc English4genZ - Trở thành các buổi đọc sách Harry Potter hàng tuần",
+    "short": "Harry Potter"
+   }
+  ]
+ },
+ {
+  "branchId": "japanese4genz",
+  "skyKey": "cruising",
+  "name": "🗾 japanese4genz",
+  "lineColor": "#FDD2C7",
+  "labelPos": {
+   "x": 82.1,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "31",
+    "code": "#31",
+    "x": 82.1,
+    "y": 74,
+    "date": "29.10.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Japanese4GenZ bắt đầu chạy",
+    "raw": "29.10: Japanese4genZ của người mạnh nhất bắt đầu chạy",
+    "short": "Japanese4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "storytelling4genz",
+  "skyKey": "stratosphere",
+  "name": "🎙️ storytelling4genz",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 45.1,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "37",
+    "code": "#37",
+    "x": 23.1,
+    "y": 81.0,
+    "date": "03.03.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Ý tưởng Storytelling4GenZ được thai nghén",
+    "raw": "3.3: Ý tưởng về Storytelling4genZ được thai nghén",
+    "short": "Ý tưởng Storytelling"
+   },
+   {
+    "id": "50",
+    "code": "#50",
+    "x": 29.4,
+    "y": 72.1,
+    "date": "20.04.2026",
+    "role": "",
+    "title": "Storytelling4GenZ thành lập",
+    "raw": "20.4: Storytelling4genz được thành lập",
+    "short": "Storytelling4GenZ"
+   },
+   {
+    "id": "66",
+    "code": "#66",
+    "x": 35.7,
+    "y": 63.3,
+    "date": "18.06.2026",
+    "role": "",
+    "title": "Storytelling4GenZ – \"Lần đầu\"",
+    "raw": "18.06: Storytelling4Genz - Lần đầu",
+    "short": "Lần đầu",
+    "dateNote": "🗓️ Năm 2026 đã được xác nhận trên w4gz.com/history"
+   },
+   {
+    "id": "72",
+    "code": "#72",
+    "x": 42.0,
+    "y": 54.4,
+    "date": "09.07.2026",
+    "role": "",
+    "title": "Workshop Storytelling: Can you tell your story",
+    "raw": "09.07: Storytelling4GZ WorkshopL Can you tell your story",
+    "short": "Can you tell your story"
+   },
+   {
+    "id": "75",
+    "code": "#75",
+    "x": 48.2,
+    "y": 45.6,
+    "date": "19.07.2026",
+    "role": "",
+    "title": "Workshop offline: Kể Lễ",
+    "raw": "19.07: Workshop offline: Kể Lễ",
+    "short": "Kể Lễ"
+   },
+   {
+    "id": "79",
+    "code": "#79",
+    "x": 54.5,
+    "y": 36.7,
+    "date": "06.08.2026",
+    "role": "",
+    "title": "Storytelling4GenZ – \"Mưa\"",
+    "raw": "06.08:  Storytelling4Genz - Mưa",
+    "short": "Mưa"
+   },
+   {
+    "id": "80",
+    "code": "#80",
+    "x": 60.8,
+    "y": 27.9,
+    "date": "Tháng 08.2026",
+    "role": "",
+    "title": "Mascot Storytelling4GenZ trình làng",
+    "raw": "Mastcot Storytelling4GenZ trình làng",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Mascot Storytelling"
+   },
+   {
+    "id": "86",
+    "code": "#86",
+    "x": 67.0,
+    "y": 19.0,
+    "date": "20.09.2026",
+    "role": "",
+    "title": "Storytelling4GenZ – \"Mát Match\"",
+    "raw": "20.09: Storytelling4GenZ: Mát Match",
+    "short": "Mát Match"
+   }
+  ]
+ },
+ {
+  "branchId": "poetry4genz",
+  "skyKey": "stratosphere",
+  "name": "🪶 poetry4genz",
+  "lineColor": "#E4C3EA",
+  "labelPos": {
+   "x": 79.6,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "41",
+    "code": "#41",
+    "x": 74.9,
+    "y": 78.0,
+    "date": "24.03.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Kênh Poetry4GenZ thành lập",
+    "raw": "24.3: Poetry4genZ channel thành lập",
+    "short": "Poetry4GenZ"
+   },
+   {
+    "id": "45",
+    "code": "#45",
+    "x": 84.3,
+    "y": 26.0,
+    "date": "16.04.2026",
+    "role": "",
+    "title": "Poetry Reading4GZ số 1",
+    "raw": "16.4: Poetry Reading4GZ số thứ nhất",
+    "short": "Poetry Reading #1"
+   }
+  ]
+ },
+ {
+  "branchId": "manifesto-core",
+  "skyKey": "karman",
+  "name": "📜 Manifesto & hệ sinh thái",
+  "lineColor": "#5EEAD4",
+  "labelPos": {
+   "x": 35.9,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "44",
+    "code": "#44",
+    "x": 22.7,
+    "y": 78.0,
+    "date": "14.04.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Manifesto tiếng Anh, được cộng đồng dịch lại",
+    "raw": "14.4: Văn bản Manifesto bằng tiếng Anh xuất hiện và được cộng đồng dịch lại",
+    "short": "Manifesto"
+   },
+   {
+    "id": "56",
+    "code": "#56",
+    "x": 28.0,
+    "y": 67.6,
+    "date": "Tháng 05.2026",
+    "role": "",
+    "title": "Tagline \"Create narratives worth living\" ra đời",
+    "raw": "Tagline: Create narratives worth living ra đời",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Tagline"
+   },
+   {
+    "id": "60",
+    "code": "#60",
+    "x": 33.3,
+    "y": 57.2,
+    "date": "Tháng 05.2026",
+    "role": "",
+    "title": "Fanpage W4GZ do cộng đồng sở hữu",
+    "raw": "Fanpage W4GZ được own bởi community và phân phối bài của các W",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Fanpage W4GZ"
+   },
+   {
+    "id": "69",
+    "code": "#69",
+    "x": 38.6,
+    "y": 46.8,
+    "date": "Tháng 06.2026",
+    "role": "",
+    "title": "Ra mắt website W4GZ.com",
+    "raw": "Tháng 6/2026: ra mát webiste: W4GZ.com",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "W4GZ.com"
+   },
+   {
+    "id": "76",
+    "code": "#76",
+    "x": 43.9,
+    "y": 36.4,
+    "date": "20.07.2026",
+    "role": "",
+    "title": "Tầm nhìn & motto hệ sinh thái W4GZ",
+    "raw": "20.07: - W4GZ Ecosystem's visions and mottos xuất hiện:\nW4GZ - Create narratives worth living\nMovie4GenZ - Choose narratives worth watching\nNightlife4GenZ - Enter narratives worth remembering\nStorytelling4GenZ - Sống đáng kể / Live narratives worth telling\nBoardgame4GenZ - Play narratives worth replaying",
+    "short": "Motto hệ sinh thái"
+   },
+   {
+    "id": "82",
+    "code": "#82",
+    "x": 49.2,
+    "y": 26.0,
+    "date": "06.09.2026",
+    "role": "",
+    "title": "Tuyên bố văn hóa làm việc trong cộng đồng",
+    "raw": "06.09:Tuyên bố chính thức về văn hóa làm việc giữa người vs người, trong W4GZ Community",
+    "short": "Văn hóa làm việc"
+   }
+  ]
+ },
+ {
+  "branchId": "writing-core",
+  "skyKey": "karman",
+  "name": "✒️ Lớp học & W4GZ Learn",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 70.4,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "36",
+    "code": "#36",
+    "x": 54.5,
+    "y": 78.0,
+    "date": "01.03.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Lớp Community Building bắt đầu",
+    "raw": "1/3: Lớp học về Community Building bắt đầu",
+    "short": "Community Building"
+   },
+   {
+    "id": "38",
+    "code": "#38",
+    "x": 59.8,
+    "y": 69.3,
+    "date": "11.03.2026",
+    "role": "",
+    "title": "Lớp Logic chạy lại",
+    "raw": "11.3: Lớp logic chạy lại",
+    "short": "Lớp Logic"
+   },
+   {
+    "id": "39",
+    "code": "#39",
+    "x": 65.1,
+    "y": 60.7,
+    "date": "14.03.2026",
+    "role": "",
+    "title": "Podcast đầu tiên của W4GZ",
+    "raw": "14.3: Podcast đầu tiên của W4GZ",
+    "short": "Podcast đầu tiên"
+   },
+   {
+    "id": "53",
+    "code": "#53",
+    "x": 70.4,
+    "y": 52.0,
+    "date": "28.04.2026",
+    "role": "",
+    "title": "Community Building lên channel",
+    "raw": "28.4: Community Building lên channel",
+    "short": "Community channel"
+   },
+   {
+    "id": "73",
+    "code": "#73",
+    "x": 75.7,
+    "y": 43.3,
+    "date": "12.07.2026",
+    "role": "",
+    "title": "Writing Camp #1: The Day I'll Remember",
+    "raw": "12.07: Writting Camp #1: The Day I''ll remember",
+    "short": "Writing Camp #1"
+   },
+   {
+    "id": "77",
+    "code": "#77",
+    "x": 81.0,
+    "y": 34.7,
+    "date": "29.07.2026",
+    "role": "",
+    "title": "Publish or Pay mùa 1 ra đời",
+    "raw": "29.07: Publish or Pay mùa 1 ra đời",
+    "short": "Publish or Pay"
+   },
+   {
+    "id": "83",
+    "code": "#83",
+    "x": 86.3,
+    "y": 26.0,
+    "date": "11.09.2026",
+    "role": "",
+    "title": "W4GZ Learn: Webinar \"AI đã biết viết, vì sao bạn cần Narrative\"",
+    "raw": "11.9: Ra mắt W4GZ Learn - Webinar AI đã biết viết, vì sao bạn cần Narrative.",
+    "short": "W4GZ Learn"
+   }
+  ]
+ },
+ {
+  "branchId": "movie4genz",
+  "skyKey": "loworbit",
+  "name": "🎬 movie4genz",
+  "lineColor": "#FCA3A4",
+  "labelPos": {
+   "x": 26.1,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "7",
+    "code": "#07",
+    "x": 23.0,
+    "y": 78.0,
+    "date": "24.01.2024",
+    "role": "KHỞI ĐẦU",
+    "title": "Movie4GenZ ra đời",
+    "raw": "24.01: Movie4genZ ra đời",
+    "short": "Movie4GenZ"
+   },
+   {
+    "id": "65",
+    "code": "#65",
+    "x": 29.1,
+    "y": 26.0,
+    "date": "12.06.2026",
+    "role": "",
+    "title": "Xem \"Your Name\" ở rạp – event đông nhất (40 người)",
+    "raw": "12.6: Event xem phim ở rạp: Your names - Event đông nhất từng tổ chức (40 người) + Bách Hợp về - \nKhông kip lên Hub vì chưa xong",
+    "short": "Your Name"
+   }
+  ]
+ },
+ {
+  "branchId": "drawing4genz",
+  "skyKey": "loworbit",
+  "name": "🎨 drawing4genz",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 38.3,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "61",
+    "code": "#61",
+    "x": 34.2,
+    "y": 78.0,
+    "date": "23.05.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Kênh Sharing-Art4GenZ (nhánh chia của Drawing)",
+    "raw": "23.5 Sharing-Art4genZ channel xuất hiện",
+    "short": "Sharing-Art4GenZ"
+   },
+   {
+    "id": "74",
+    "code": "#74",
+    "x": 38.3,
+    "y": 52.0,
+    "date": "19.07.2026",
+    "role": "",
+    "title": "Workshop ký họa đầu tiên",
+    "raw": "17.07: Workshop kí họa đầu tiên ra mắt",
+    "short": "Workshop ký họa",
+    "dateNote": "🗓️ Ngày theo w4gz.com/history (Excel ghi 17.07)"
+   },
+   {
+    "id": "78",
+    "code": "#78",
+    "x": 42.3,
+    "y": 26.0,
+    "date": "01.08.2026",
+    "role": "",
+    "title": "Kênh Drawing xuất hiện",
+    "raw": "03.08: Drawing xuất hiện",
+    "short": "Drawing",
+    "dateNote": "🗓️ Ngày theo w4gz.com/history (Excel ghi 03.08)"
+   }
+  ]
+ },
+ {
+  "branchId": "boardgame4genz",
+  "skyKey": "loworbit",
+  "name": "🎲 boardgame4genz",
+  "lineColor": "#FDD2C7",
+  "labelPos": {
+   "x": 50.4,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "46",
+    "code": "#46",
+    "x": 47.4,
+    "y": 78.0,
+    "date": "16.04.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Codenames4GenZ: \"không ai nghiện cả\"",
+    "raw": "16.4: Codeanames4genZ xuất hiện và tuyên bố chúng tôi ở đây không ai nghiện codenames cả.",
+    "short": "Codenames4GenZ"
+   },
+   {
+    "id": "71",
+    "code": "#71",
+    "x": 53.5,
+    "y": 26.0,
+    "date": "Tháng 07.2026",
+    "role": "",
+    "title": "Logo Boardgame4GenZ ra mắt",
+    "raw": "Logo Boardgame4GenZ ra mắt",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Logo Boardgame"
+   }
+  ]
+ },
+ {
+  "branchId": "tech4genz",
+  "skyKey": "loworbit",
+  "name": "💻 tech4genz",
+  "lineColor": "#B7E3FB",
+  "labelPos": {
+   "x": 60.6,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "25",
+    "code": "#25",
+    "x": 60.6,
+    "y": 74,
+    "date": "Tháng 09.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Tech4GenZ mở ra (nay đã đóng)",
+    "raw": "Tech4GenZ mở ra (những đã đóng - chưa có ngày đóng)",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Tech4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "music-cooking4genz",
+  "skyKey": "loworbit",
+  "name": "🎵 music4genz & cooking4genz",
+  "lineColor": "#FCA3A4",
+  "labelPos": {
+   "x": 68.7,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "30",
+    "code": "#30",
+    "x": 68.7,
+    "y": 40,
+    "date": "28.10.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Music4GenZ & Cooking4GenZ xuất hiện",
+    "raw": "28.10: Music4genZ - Cooking4genZ xuất hiện",
+    "short": "Music & Cooking4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "vichat4gz",
+  "skyKey": "loworbit",
+  "name": "🧬 vichat4gz",
+  "lineColor": "#ABE0FD",
+  "labelPos": {
+   "x": 76.8,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "58",
+    "code": "#58",
+    "x": 76.8,
+    "y": 70,
+    "date": "10.05.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "ViChất4GZ – 13 buổi đào sâu vi chất",
+    "raw": "10.5: ViChấts4GZ xuất hiện và từ đó chạy được 13 buổi với để đi sâu vào các Vi chất và các chủ đề liên quan",
+    "short": "ViChất4GZ"
+   }
+  ]
+ },
+ {
+  "branchId": "photography4genz",
+  "skyKey": "loworbit",
+  "name": "📷 photography4genz",
+  "lineColor": "#E4C3EA",
+  "labelPos": {
+   "x": 84.9,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "67",
+    "code": "#67",
+    "x": 84.9,
+    "y": 36,
+    "date": "23.06.2026",
+    "role": "KHỞI ĐẦU",
+    "title": "Photography4GenZ có thread đầu tiên",
+    "raw": "23.06: photography4genZ có thread đầu tiên",
+    "short": "Photography4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "outdoor-expedition",
+  "skyKey": "pleiades",
+  "name": "🏕️ camping4genz",
+  "lineColor": "#ABE0FD",
+  "labelPos": {
+   "x": 34.8,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "19",
+    "code": "#19",
+    "x": 24.9,
+    "y": 78.0,
+    "date": "12.07.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Chuyến đi Thị Vải (15 người)",
+    "raw": "12/7: Chuyến đi Thị Vải - 15 người tham gia\nMở ra các hoạt động sau đó: Surf skate, chạy bộ ở Sala, Đi leo núi, leo núi trong nhà, lên phòng HIT Muay Thái tập vào Chủ nhật hàng tuần",
+    "short": "Thị Vải"
+   },
+   {
+    "id": "21",
+    "code": "#21",
+    "x": 34.8,
+    "y": 52.0,
+    "date": "23–24.08.2025",
+    "role": "",
+    "title": "Camping Hồ Trị An (30+ người)",
+    "raw": "23 - 24.08/2025:  Chuyến đi Trị An diễn ra. W4GZ chính thức có một buổi camping với nhau. Lúc đó chúng ta đi xe tới hồ Trị An - chèo xuồng  ra giữa đảo - Dựng trại và lửa - Ngồi thảo luận về Ai và con người - Đàn hát dưới ánh trăng và sao -Hôm sau chèo ngược lại về bờ - Đạp xe 30km trong điều kiện thời tiết mưa bão (về cuối) với gear (xe đạp rất dở). Chuyén đi vui nhất và đông nhất  (30 người+)",
+    "short": "Hồ Trị An"
+   },
+   {
+    "id": "29",
+    "code": "#29",
+    "x": 44.6,
+    "y": 26.0,
+    "date": "23.10.2025",
+    "role": "",
+    "title": "Chuyến đi Phước Bửu – Seaside 4GZ",
+    "raw": "23.10: Chuyến đi Phước Bửu - Seaside 4GZ - Chúng ta đã thảo luận về pattern, narrative, tình yêu, mối quan hệ sau 5 6 tiếng leo núi mệt kinh hoàng trên bờ biển",
+    "short": "Phước Bửu"
+   }
+  ]
+ },
+ {
+  "branchId": "sport",
+  "skyKey": "pleiades",
+  "name": "🏃 challenge4genz",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 69.3,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "16",
+    "code": "#16",
+    "x": 54.5,
+    "y": 78.0,
+    "date": "16.06.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Challenge4GenZ mở hàng",
+    "raw": "16.06: Challenge4genZ mở hàng (keyword: tập luyện thể lực)",
+    "short": "Challenge4GenZ"
+   },
+   {
+    "id": "26",
+    "code": "#26",
+    "x": 64.4,
+    "y": 60.7,
+    "date": "28.09.2025",
+    "role": "",
+    "title": "Giải chạy Run for the Heart",
+    "raw": "28/9: Giải chạy Run for the Heart - Giải chạy mà đã group ae Weeknd4GZ để luyện tập và hướng tới.",
+    "short": "Run for the Heart"
+   },
+   {
+    "id": "34",
+    "code": "#34",
+    "x": 74.2,
+    "y": 43.3,
+    "date": "19.01.2026",
+    "role": "",
+    "title": "Tiến & Thúc Nguyên chạy 42km",
+    "raw": "19/1/2026: Tiến và Thúc Nguyên chạy 42km - Trước đó là cả hành trình chuẩn bị của Tiến và Nguyên. Tiến chuẩn bị ntn thì không rõ nhưng bên Nguyên thì có các W hỗ trợ luyện tập, sang nhà nấu cơm trong những ngày",
+    "short": "Marathon 42km"
+   },
+   {
+    "id": "68",
+    "code": "#68",
+    "x": 84.1,
+    "y": 26.0,
+    "date": "26.06.2026",
+    "role": "",
+    "title": "Badminton4GenZ – chơi một buổi rồi \"dead\"",
+    "raw": "26.06: Badminton4geZ - không được thọ lắm - Dead sau buổi chơi đầu tiên",
+    "short": "Badminton4GenZ"
+   }
+  ]
+ },
+ {
+  "branchId": "discord-hall",
+  "skyKey": "andromeda",
+  "name": "🏛️ Server Discord",
+  "lineColor": "#B7CAFA",
+  "labelPos": {
+   "x": 40.0,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "4",
+    "code": "#04",
+    "x": 21.8,
+    "y": 81.0,
+    "date": "24.02.2023",
+    "role": "KHỞI ĐẦU",
+    "title": "Siêu đại sảnh thành lập",
+    "raw": "24/2: Siêu đại sảnh thành lập",
+    "short": "Siêu đại sảnh"
+   },
+   {
+    "id": "6",
+    "code": "#06",
+    "x": 25.4,
+    "y": 74.8,
+    "date": "03.10.2023",
+    "role": "",
+    "title": "Sảnh chung – nơi trao đổi trước khi có kênh riêng",
+    "raw": "03.10: Sảnh chung - Nơi trao đổi của các thành viên khi chưa được quy hoạch vào các channel khác",
+    "short": "Sảnh chung"
+   },
+   {
+    "id": "11",
+    "code": "#11",
+    "x": 29.1,
+    "y": 68.6,
+    "date": "Tháng 07.2024",
+    "role": "",
+    "title": "Lời chúc cho những người viết mỗi ngày",
+    "raw": "tt sending blessing to those who write daily",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Blessing viết mỗi ngày"
+   },
+   {
+    "id": "12",
+    "code": "#12",
+    "x": 32.7,
+    "y": 62.4,
+    "date": "Tháng 08.2024",
+    "role": "",
+    "title": "Bài post đầu tiên trong kênh bài viết & sách",
+    "raw": "Bài post đầu tiên trong Only drop artcle and books here",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Post sách đầu tiên"
+   },
+   {
+    "id": "20",
+    "code": "#20",
+    "x": 36.3,
+    "y": 56.2,
+    "date": "09.08.2025",
+    "role": "",
+    "title": "Sảnh đón khách – tách học viên và cộng đồng",
+    "raw": "09.08: Sảnh đón khách xuất hiện - Một cách để tách biệt học viên đang học và cộng đồng vốn có",
+    "short": "Sảnh đón khách"
+   },
+   {
+    "id": "22",
+    "code": "#22",
+    "x": 40.0,
+    "y": 50.0,
+    "date": "Tháng 09.2025",
+    "role": "",
+    "title": "Bài đầu tiên trên kênh Update logs",
+    "raw": "Update logs Channel có bài đầu tiên",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Update logs"
+   },
+   {
+    "id": "23",
+    "code": "#23",
+    "x": 43.6,
+    "y": 43.8,
+    "date": "08.09.2025",
+    "role": "",
+    "title": "Thread theo ngày đầu tiên trên Siêu đại sảnh",
+    "raw": "8/9: Siêu đại sảnh thiết lập thread theo ngày đầu tiên, bắt đầu quy hoạch timeline",
+    "short": "Thread theo ngày"
+   },
+   {
+    "id": "24",
+    "code": "#24",
+    "x": 47.2,
+    "y": 37.6,
+    "date": "24.09.2025",
+    "role": "",
+    "title": "Kênh Journaling",
+    "raw": "19/9: Journaling channel",
+    "short": "Journaling",
+    "dateNote": "🗓️ Ngày theo w4gz.com/history (Excel ghi 19/9)"
+   },
+   {
+    "id": "27",
+    "code": "#27",
+    "x": 50.9,
+    "y": 31.4,
+    "date": "28.09.2025",
+    "role": "",
+    "title": "Thử nghiệm format Forum trên Discord",
+    "raw": "28.9: Thử nghiệm Format Forum trong Discord - Few attemps but dont go so well\nCòn một số forum còn sống như: Economics: Noflife4genZ, Mỗi ngày một bài nhạc, Wibu4GZ",
+    "short": "Forum Discord"
+   },
+   {
+    "id": "48",
+    "code": "#48",
+    "x": 54.5,
+    "y": 25.2,
+    "date": "Tháng 04.2026",
+    "role": "",
+    "title": "Tính năng Thread Ẩn",
+    "raw": "Xuất hiện tính năng Thread Ẩn",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Thread Ẩn"
+   },
+   {
+    "id": "70",
+    "code": "#70",
+    "x": 58.1,
+    "y": 19.0,
+    "date": "Tháng 07.2026",
+    "role": "",
+    "title": "Kênh \"Yes there is a term for that\"",
+    "raw": "Channel: Yes there is a term for that has its first term",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Yes there is a term"
+   }
+  ]
+ },
+ {
+  "branchId": "w4gz-identity",
+  "skyKey": "andromeda",
+  "name": "👑 Định danh W4GZ",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 74.5,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "8",
+    "code": "#08",
+    "x": 61.8,
+    "y": 81.0,
+    "date": "20.02.2024",
+    "role": "KHỞI ĐẦU",
+    "title": "\"Ông tổ của Levi\" xuất hiện với tên gọi W4GZ",
+    "raw": "20.02: Ổng tổ của Levi xuất hiện với tên gọi W4GZ hihi",
+    "short": "Ông tổ của Levi"
+   },
+   {
+    "id": "17",
+    "code": "#17",
+    "x": 65.4,
+    "y": 72.1,
+    "date": "26.06.2025",
+    "role": "",
+    "title": "\"Guess what we're building?\" – 26k thành viên",
+    "raw": "26.6: Guess what we're building?\nNow has 26k memebers",
+    "short": "26k thành viên"
+   },
+   {
+    "id": "33",
+    "code": "#33",
+    "x": 69.0,
+    "y": 63.3,
+    "date": "Tháng 11.2025",
+    "role": "",
+    "title": "Đổi tên Writting4GenZ → W4GZ",
+    "raw": "Tháng 11/2025: Đổi tiên Writting4GenZ -> W4GZ",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Đổi tên W4GZ"
+   },
+   {
+    "id": "42",
+    "code": "#42",
+    "x": 72.7,
+    "y": 54.4,
+    "date": "09.04.2026",
+    "role": "",
+    "title": "Khóa W4GZ Introduction cuối cùng: Sunset & Midnight",
+    "raw": "9.4: Thông báo khóa W4GZ Introduction cuối cùng: Sunset và Midnight",
+    "short": "Sunset & Midnight"
+   },
+   {
+    "id": "52",
+    "code": "#52",
+    "x": 76.3,
+    "y": 45.6,
+    "date": "27.04.2026",
+    "role": "",
+    "title": "W4GZ Arc 2: Incubation Phase",
+    "raw": "27/4: Thông báo W4GZ Arc 2: Incubation Phase",
+    "short": "Arc 2: Incubation"
+   },
+   {
+    "id": "55",
+    "code": "#55",
+    "x": 79.9,
+    "y": 36.7,
+    "date": "03.05.2026",
+    "role": "",
+    "title": "Đại hội cổ đông lần 1",
+    "raw": "3/5 Đại hội cổ đông lần 1",
+    "short": "Đại hội cổ đông"
+   },
+   {
+    "id": "87",
+    "code": "#87",
+    "x": 83.6,
+    "y": 27.9,
+    "date": "Tháng 09.2026",
+    "role": "",
+    "title": "Linh Linh và 6 – hai quản gia đời đầu",
+    "raw": "Linh Linh và 6 là 2 quản gia đời đầu",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Quản gia đời đầu"
+   },
+   {
+    "id": "89",
+    "code": "#89",
+    "x": 87.2,
+    "y": 19.0,
+    "date": "Tháng 09.2026",
+    "role": "",
+    "title": "Founding Letter Offering",
+    "raw": "Founding Letter Offering",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Founding Letter"
+   }
+  ]
+ },
+ {
+  "branchId": "first-light-2022",
+  "skyKey": "edgeoflight",
+  "name": "🏺 Khởi nguyên 2022",
+  "lineColor": "#FEE2CE",
+  "labelPos": {
+   "x": 26.9,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "1",
+    "code": "#01",
+    "x": 22.3,
+    "y": 78.0,
+    "date": "09.01.2022",
+    "role": "KHỞI ĐẦU",
+    "title": "Picnic đầu tiên của vài thành viên ở Sài Gòn",
+    "raw": "09.01: Một vài member đi picnic ở SG (keyword: hai thằng kia tranh thủ nhờ...)",
+    "short": "Picnic Sài Gòn"
+   },
+   {
+    "id": "2",
+    "code": "#02",
+    "x": 26.9,
+    "y": 52.0,
+    "date": "Tháng 09.2022",
+    "role": "",
+    "title": "Bức ảnh đầu tiên trong kênh links & memes",
+    "raw": "Ảnh đầu tiên được drop vô Feel free to drop links and memes",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Ảnh meme đầu tiên"
+   },
+   {
+    "id": "3",
+    "code": "#03",
+    "x": 31.5,
+    "y": 26.0,
+    "date": "17.12.2022",
+    "role": "",
+    "title": "Offline SG–HN, chụp ảnh trước ga Hải Phòng",
+    "raw": "17.12: Offline giữa team SG và HN chụp trước ga Hải Phòng???",
+    "short": "Ga Hải Phòng"
+   }
+  ]
+ },
+ {
+  "branchId": "early-days",
+  "skyKey": "edgeoflight",
+  "name": "🕯️ Thuở sơ khai 2023–2024",
+  "lineColor": "#FCA3A4",
+  "labelPos": {
+   "x": 40.7,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "5",
+    "code": "#05",
+    "x": 36.1,
+    "y": 78.0,
+    "date": "07.04.2023",
+    "role": "KHỞI ĐẦU",
+    "title": "Small gathering (\"Mỏi tay rồi hẻ e\")",
+    "raw": "07.04. Small gathering (keyword: Mỏi tay rồi hẻ e :))",
+    "short": "Small gathering"
+   },
+   {
+    "id": "9",
+    "code": "#09",
+    "x": 40.7,
+    "y": 52.0,
+    "date": "24.02.2024",
+    "role": "",
+    "title": "Offline Nước Có Lửa",
+    "raw": "24.02: Offline Nước Có Lửa - Nỗ lực gặp offline của các thành viên",
+    "short": "Nước Có Lửa"
+   },
+   {
+    "id": "10",
+    "code": "#10",
+    "x": 45.3,
+    "y": 26.0,
+    "date": "21.04.2024",
+    "role": "",
+    "title": "Small gathering Sài Gòn",
+    "raw": "21.04: Small gathering SG",
+    "short": "Gathering SG"
+   }
+  ]
+ },
+ {
+  "branchId": "offline-guests",
+  "skyKey": "edgeoflight",
+  "name": "🥂 Hội ngộ & khách mời",
+  "lineColor": "#FCA3A4",
+  "labelPos": {
+   "x": 59.1,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "13",
+    "code": "#13",
+    "x": 49.9,
+    "y": 78.0,
+    "date": "18.01.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Year End Party Bình Quới & karaoke",
+    "raw": "18/1: Year End Party của W4GZ - Bình Quới\nSau đó Karaoke\n#W4GZ2024",
+    "short": "YEP Bình Quới"
+   },
+   {
+    "id": "18",
+    "code": "#18",
+    "x": 54.5,
+    "y": 65.0,
+    "date": "11.07.2025",
+    "role": "",
+    "title": "Karaoke làm quen",
+    "raw": "11/7: Karaoke làm quen",
+    "short": "Karaoke làm quen"
+   },
+   {
+    "id": "28",
+    "code": "#28",
+    "x": 59.1,
+    "y": 52.0,
+    "date": "15.10.2025",
+    "role": "",
+    "title": "Khách mời anh BeP: The Craft, the Hustle, the Calling",
+    "raw": "15.10: Khác mời a BeP\nChủ đề: The Craft, the Hustle, The Calling: Stories from Mr Bach Quang Tran (BeP)",
+    "short": "Khách mời BeP"
+   },
+   {
+    "id": "35",
+    "code": "#35",
+    "x": 63.7,
+    "y": 39.0,
+    "date": "24.01.2026",
+    "role": "",
+    "title": "Bách Hợp lần đầu về Việt Nam",
+    "raw": "24/1/2026: Bách Hợp lần đầu về Việt Nam. Các kèo đi chơi bùng nổ ở đầu cầu HN và HCM. (Cần BH check lại thời gian)",
+    "auditWarn": true,
+    "auditText": "⚠️ Cần xác minh lại ngày",
+    "short": "Bách Hợp về VN"
+   },
+   {
+    "id": "54",
+    "code": "#54",
+    "x": 68.3,
+    "y": 26.0,
+    "date": "02.05.2026",
+    "role": "",
+    "title": "Private Dinner đầu tiên",
+    "raw": "2/5: Private Dinner đầu tiên",
+    "short": "Private Dinner"
+   }
+  ]
+ },
+ {
+  "branchId": "hanoi-chapter",
+  "skyKey": "edgeoflight",
+  "name": "🌸 Đầu cầu Hà Nội",
+  "lineColor": "#FDD2C7",
+  "labelPos": {
+   "x": 79.8,
+   "y": 5
+  },
+  "nodes": [
+   {
+    "id": "14",
+    "code": "#14",
+    "x": 72.9,
+    "y": 78.0,
+    "date": "17.05.2025",
+    "role": "KHỞI ĐẦU",
+    "title": "Small gather Hà Nội – \"hôm nay ở HN có hẹn\"",
+    "raw": "17.05: Small gather Hà Nội\nKeyword: hôm nay ở HN có hẹn",
+    "short": "Gather Hà Nội"
+   },
+   {
+    "id": "15",
+    "code": "#15",
+    "x": 77.5,
+    "y": 60.7,
+    "date": "27.05.2025",
+    "role": "",
+    "title": "Small gather Hà Nội lần 2",
+    "raw": "27.05: small gather HN",
+    "short": "Gather HN lần 2"
+   },
+   {
+    "id": "32",
+    "code": "#32",
+    "x": 82.1,
+    "y": 43.3,
+    "date": "Tháng 11.2025",
+    "role": "",
+    "title": "Weekend4GenZ Hà Nội: Nhìn Ai thấy gì ở con người",
+    "raw": "Weekend4GenZ Hanoi - Nhìn Ai thấy gì ở con người \n(thấy ngày mở form, không biết chính xác ngày nào)",
+    "auditWarn": true,
+    "auditText": "⚠️ Chưa rõ ngày cụ thể — mới biết tháng",
+    "short": "Weekend4GenZ HN"
+   },
+   {
+    "id": "51",
+    "code": "#51",
+    "x": 86.7,
+    "y": 26.0,
+    "date": "24.04.2026",
+    "role": "",
+    "title": "Kèo đi bộ đầu tiên ở Hà Nội",
+    "raw": "24.4: Kèo đi bộ đầu tiên của Hà Nội",
+    "short": "Đi bộ Hà Nội"
+   }
+  ]
+ }
+];
+
+        const LS_SEEN_KEY = 'w4gz_natural_cosmos_seen_v1';
+
+        function readStorage(k, fallback) {
+            try {
+                const raw = localStorage.getItem(k);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function writeStorage(k, val) {
+            try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+        }
+
+        const state = {
+            reversedOrder: false,   // false = 01 Sunrise -> 10 Edge of Light; true = 10 -> 01
+            branchDrawerOpen: true,
+            lockedBranchId: null,   // Clicked branch filter from top ribbon
+            hoverBranchId: null,    // Hovered branch on map
+            spiritOn: true,
+            autoDrifting: false,
+            seenIds: new Set(readStorage(LS_SEEN_KEY, []))
+        };
+
+        // Return effective nodes of a branch (built-in chronological nodes + user-added future Child nodes)
+        function getBranchNodes(br) {
+            return br.nodes;
+        }
+
+        // Flatten lookup map for quick modal & sibling resolution
+        function getAllMilestonesMap() {
+            const map = new Map();
+            CONSTELLATION_BRANCHES.forEach(br => {
+                const effectiveNodes = getBranchNodes(br);
+                effectiveNodes.forEach((n, idx) => {
+                    map.set(String(n.id), { ...n, stepIndex: idx, totalInBranch: effectiveNodes.length, branchObj: br });
+                });
+            });
+            return map;
+        }
+
+        // Ngày ngắn gọn cho chuỗi gia phả: "11.10.2026" -> "11.10", còn "Mùa Xuân 2027" giữ nguyên
+        function shortDate(d) {
+            const s = String(d || '');
+            return /^\d{2}\.\d{2}/.test(s) ? s.slice(0, 5) : s;
+        }
+
+        function esc(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showNaturalToast(msg, swatchHex = '#FCA3A4') {
+            const el = document.getElementById('natural-toast');
+            document.getElementById('toast-swatch').style.background = swatchHex;
+            document.getElementById('toast-message').textContent = msg;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            clearTimeout(window.__natToastTimer);
+            window.__natToastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }, 2800);
+        }
+
+        // =====================================================================
+        // 8.5. BRANCH SPOTLIGHT & TOP BRANCH NAVIGATOR RIBBON
+        // =====================================================================
+        function applyBranchSpotlightDOM() {
+            const activeId = state.hoverBranchId || state.lockedBranchId;
+            const world = document.getElementById('cosmos-world');
+            if (!world) return;
+
+            if (!activeId) {
+                world.classList.remove('has-branch-focus');
+                world.querySelectorAll('.branch-active').forEach(el => el.classList.remove('branch-active'));
+            } else {
+                world.classList.add('has-branch-focus');
+                world.querySelectorAll('[data-branch-group]').forEach(el => {
+                    const bId = el.getAttribute('data-branch-group');
+                    const alsoLinked = (activeId === 'chess4genz' && el.getAttribute('data-star-id') === '88');
+                    el.classList.toggle('branch-active', bId === activeId || alsoLinked);
+                });
+            }
+
+            // Update active state on Top Branch Ribbon chips
+            document.querySelectorAll('[data-ribbon-branch]').forEach(chip => {
+                const cId = chip.getAttribute('data-ribbon-branch');
+                const isSelected = (!state.lockedBranchId && cId === '__ALL__') || (state.lockedBranchId === cId);
+                chip.classList.toggle('bg-[#FEE2CE]', isSelected);
+                chip.classList.toggle('text-[#162238]', isSelected);
+                chip.classList.toggle('font-bold', isSelected);
+                chip.classList.toggle('bg-white/10', !isSelected);
+            });
+        }
+
+        function selectBranchFromRibbon(branchId) {
+            if (branchId === '__ALL__' || state.lockedBranchId === branchId) {
+                state.lockedBranchId = null;
+                applyBranchSpotlightDOM();
+                return;
+            }
+            state.lockedBranchId = branchId;
+            applyBranchSpotlightDOM();
+            const chip = document.querySelector(`[data-ribbon-branch="${branchId}"]`);
+            if (chip) chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+            const br = CONSTELLATION_BRANCHES.find(b => b.branchId === branchId);
+            if (br) {
+                const ordered = getOrderedSkies();
+                const skyIdx = ordered.findIndex(s => s.key === br.skyKey);
+                if (skyIdx >= 0) scrollToSkyIndex(skyIdx);
+                const nodes = getBranchNodes(br);
+                showNaturalToast(`🌿 ${br.name}: ${nodes.length} sự kiện`, '#FEE2CE');
+            }
+        }
+
+        // Lướt dải 19 nhánh: nút ‹ ›, lăn chuột dọc → cuộn ngang, cập nhật trạng thái nút
+        function scrollBranchRibbon(dir) {
+            const list = document.getElementById('branch-ribbon-list');
+            if (list) list.scrollBy({ left: dir * Math.max(220, list.clientWidth * 0.7), behavior: 'smooth' });
+        }
+        function updateRibbonArrows() {
+            const list = document.getElementById('branch-ribbon-list');
+            if (!list) return;
+            const maxLeft = list.scrollWidth - list.clientWidth - 2;
+            document.querySelectorAll('.ribbon-arrow').forEach(btn => {
+                const dir = Number(btn.getAttribute('data-dir'));
+                btn.disabled = dir < 0 ? list.scrollLeft <= 2 : list.scrollLeft >= maxLeft;
+            });
+        }
+        function initBranchRibbonScroll() {
+            const list = document.getElementById('branch-ribbon-list');
+            if (!list) return;
+            list.addEventListener('wheel', e => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && list.scrollWidth > list.clientWidth) {
+                    e.preventDefault();
+                    list.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+            list.addEventListener('scroll', updateRibbonArrows, { passive: true });
+            window.addEventListener('resize', updateRibbonArrows);
+            updateRibbonArrows();
+        }
+
+        function toggleBranchDrawer() {
+            state.branchDrawerOpen = !state.branchDrawerOpen;
+            const wrap = document.getElementById('branch-ribbon-wrap');
+            wrap.classList.toggle('hidden', !state.branchDrawerOpen);
+            const n = CONSTELLATION_BRANCHES.length;
+            document.getElementById('branch-drawer-label').textContent = state.branchDrawerOpen
+                ? `${n} Nhánh: MỞ`
+                : `${n} Nhánh: ẨN`;
+        }
+
+        function renderBranchRibbonAndSelect() {
+            const ribbon = document.getElementById('branch-ribbon-list');
+            if (ribbon) {
+                const allBtn = `
+                    <button type="button" data-ribbon-branch="__ALL__" onclick="selectBranchFromRibbon('__ALL__')"
+                            class="px-2.5 py-1 rounded-xl whitespace-nowrap border border-white/20 transition shrink-0">
+                        ✦ Tất cả (${CONSTELLATION_BRANCHES.length} nhánh)
+                    </button>
+                `;
+                const chips = CONSTELLATION_BRANCHES.map(br => {
+                    const count = getBranchNodes(br).length;
+                    const shortLabel = br.name.replace(/Nhánh\s*(Cha–Con)?:\s*/i, '');
+                    const suffix = br.connectToId ? `${count}→#88` : `${count}`;
+                    return `
+                        <button type="button" data-ribbon-branch="${esc(br.branchId)}"
+                                onclick="selectBranchFromRibbon('${esc(br.branchId)}')"
+                                class="px-2.5 py-1 rounded-xl whitespace-nowrap border border-white/20 hover:bg-white/25 transition shrink-0 flex items-center gap-1">
+                            <span>${esc(shortLabel)}</span>
+                            <span class="font-mono text-[9px] opacity-75">(${suffix})</span>
+                        </button>
+                    `;
+                }).join('');
+                ribbon.innerHTML = allBtn + chips;
+                requestAnimationFrame(updateRibbonArrows);
+            }
+        }
+
+        // =====================================================================
+        // 8. ILLUSTRATED SCENERY ARTWORK GENERATOR FOR EACH OF THE 10 SKIES
+        // =====================================================================
+        // Cảnh nền thống nhất cho mọi tầng trời: cùng một bộ hình & cùng nhịp chuyển động,
+        // chỉ khác dải màu của từng tầng và độ sâu (càng sâu: thiên thể nhỏ & lạnh hơn, nhiều sao hơn)
+        function sceneRand(seed) {
+            let t = seed >>> 0;
+            return () => {
+                t += 0x6D2B79F5;
+                let r = Math.imul(t ^ (t >>> 15), 1 | t);
+                r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+                return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        // Bàn tay vẽ: mỗi tầng là một bức vẽ nét chì. Khi tầng hiện ra, bàn tay vẽ lần lượt từng nét,
+        // vẽ xong thì màu loang vào và cảnh bắt đầu chuyển động nhẹ. Chỉ dùng dải màu của tầng.
+        function getScenerySVG(skyKey) {
+            const depth = Math.max(0, NATURAL_SKIES.findIndex(sk => sk.key === skyKey));
+            const sky = NATURAL_SKIES[depth] || NATURAL_SKIES[0];
+            const [c0, c1, c2, c3] = sky.stops;
+            const light = sky.isLight;
+            const rnd = sceneRand(depth * 97 + 13);
+            const uid = `s${depth}`;
+            const ink = light ? 'rgba(22,34,56,0.5)' : 'rgba(254,226,206,0.78)';
+
+            const heroX = depth % 2 === 0 ? 1060 : 380;
+            const heroY = 175 + (depth % 3) * 22;
+            const heroR = Math.max(18, 60 - depth * 5);
+            const circ = (cx, cy, r) => `M ${cx - r} ${cy} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0`;
+            const arc = (cx, cy, r, a0, sweep) => {
+                const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+                const [x0, y0] = p(a0), [x1, y1] = p(a0 + sweep);
+                return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${sweep > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+            };
+            const wave = (y, amp) => {
+                const w = 1440 / 3;
+                let d = `M -120 ${y}`;
+                for (let k = 0; k < 4; k++) d += ` q ${w / 2} ${k % 2 ? amp : -amp} ${w} 0`;
+                return d;
+            };
+
+            const bandDefs = [
+                { y: 500, amp: 26, fill: light ? '#FFFFFF' : c0, op: light ? 0.55 : 0.16, cls: 'scn-drift-a', dur: 26 },
+                { y: 548, amp: 20, fill: light ? c1 : '#FEE2CE', op: light ? 0.45 : 0.12, cls: 'scn-drift-b', dur: 32 },
+                { y: 598, amp: 16, fill: light ? c3 : c1, op: light ? 0.55 : 0.32, cls: 'scn-drift-a', dur: 38 }
+            ];
+            const bandsHTML = bandDefs.map(b => `
+                <g class="${b.cls}-after" style="--dur:${b.dur}s">
+                    <path class="sk-fill" style="--o:${b.op}" d="${wave(b.y, b.amp)} L 1560 660 L -120 660 Z" fill="${b.fill}"/>
+                    <path class="sk" d="${wave(b.y, b.amp)}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+            `).join('');
+
+            // Sao: vài ngôi được bàn tay vẽ, phần còn lại chấm sẵn và hiện ra khi vẽ xong
+            const drawnStars = light ? 2 : 4;
+            const dotStars = light ? 4 : 8 + depth * 4;
+            let starsHTML = '';
+            for (let k = 0; k < drawnStars; k++) {
+                const x = Math.round(80 + rnd() * 1280), y = Math.round(40 + rnd() * 400), r = 5 + Math.round(rnd() * 4);
+                starsHTML += `<path class="sk sk-star" d="M ${x} ${y - r} L ${x} ${y + r} M ${x - r} ${y} L ${x + r} ${y}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+            }
+            let dotsHTML = '';
+            for (let k = 0; k < dotStars; k++) {
+                const x = Math.round(rnd() * 1440), y = Math.round(rnd() * 470), r = (0.9 + rnd() * 1.5).toFixed(1);
+                dotsHTML += `<circle class="sk-fill scn-twinkle-after" style="--o:0.9; animation-delay:${(rnd() * 4).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${light ? '#FFFFFF' : '#FEE2CE'}"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" class="sketch-scene absolute inset-0 w-full h-full pointer-events-none">
+                    <defs>
+                        <radialGradient id="${uid}-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                            <stop offset="30%" stop-color="${light ? c0 : '#FEE2CE'}" stop-opacity="${light ? 0.55 : 0.4}"/>
+                            <stop offset="100%" stop-color="${c1}" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="${uid}-orb" cx="40%" cy="38%" r="65%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="70%" stop-color="${light ? '#FFF7ED' : '#FEE2CE'}"/>
+                            <stop offset="100%" stop-color="${c0}"/>
+                        </radialGradient>
+                    </defs>
+
+                    ${dotsHTML}
+
+                    <!-- Thiên thể: quầng sáng + quả cầu (màu loang vào sau khi vẽ) + nét vẽ tay -->
+                    <circle class="sk-fill scn-breathe-after" style="--o:1" cx="${heroX}" cy="${heroY}" r="${heroR * 4.2}" fill="url(#${uid}-glow)"/>
+                    <circle class="sk-fill" style="--o:1" cx="${heroX}" cy="${heroY}" r="${heroR}" fill="url(#${uid}-orb)"/>
+                    <g class="scn-spin-after" style="transform-origin:${heroX}px ${heroY}px">
+                        <path class="sk" d="${arc(heroX, heroY, heroR * 1.9, -110, 300)}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0"/>
+                    </g>
+                    <g class="scn-spin-rev-after" style="transform-origin:${heroX}px ${heroY}px">
+                        <path class="sk" d="${arc(heroX, heroY, heroR * 2.7, 60, 250)}" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                    <path class="sk sk-first" d="${circ(heroX, heroY, heroR)}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>
+
+                    ${bandsHTML}
+                    ${starsHTML}
+
+                    <!-- Bàn tay cầm bút chì: đầu chì ở (0,0) -->
+                    <g class="sketch-hand" style="opacity:0">
+                        <g class="sketch-hand-inner">
+                            <g transform="rotate(-38) scale(1.35)">
+                                <rect x="72" y="6" width="80" height="34" rx="12" fill="#E4C3EA" stroke="#FFFFFF" stroke-width="3"/>
+                                <rect x="72" y="6" width="10" height="34" rx="4" fill="#FFFFFF" opacity="0.85"/>
+                                <ellipse cx="58" cy="16" rx="25" ry="19" fill="#FEE2CE" stroke="#FFFFFF" stroke-width="3"/>
+                                <path d="M0 0 L16 -6 L16 6 Z" fill="#FFF3D6" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M0 0 L6 -2.3 L6 2.3 Z" fill="#162238"/>
+                                <rect x="16" y="-6" width="54" height="12" fill="#FCA3A4" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <line x1="16" y1="0" x2="70" y2="0" stroke="#E78DA5" stroke-width="1.2"/>
+                                <rect x="70" y="-6" width="8" height="12" fill="#B7CAFA"/>
+                                <rect x="78" y="-6" width="10" height="12" rx="3" fill="#FDD2C7"/>
+                                <ellipse cx="34" cy="7" rx="7.5" ry="6.5" fill="#FEE2CE" stroke="#FFFFFF" stroke-width="2"/>
+                                <ellipse cx="43" cy="11" rx="8" ry="7" fill="#FEE2CE" stroke="#FFFFFF" stroke-width="2"/>
+                                <ellipse cx="52" cy="15" rx="8" ry="7" fill="#FEE2CE" stroke="#FFFFFF" stroke-width="2"/>
+                                <ellipse cx="44" cy="-8" rx="11" ry="6.5" transform="rotate(-12 44 -8)" fill="#FEE2CE" stroke="#FFFFFF" stroke-width="2"/>
+                                <ellipse cx="60" cy="24" rx="5" ry="2.6" fill="#FCA3A4" opacity="0.5"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            `;
+        }
+
+        // Chạy bàn tay vẽ cho một tầng
+        const SKETCH_REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function finishSketch(sec) {
+            sec.classList.add('sketch-done');
+            sec.querySelectorAll('.sketch-scene .sk').forEach(p => { p.style.strokeDashoffset = '0'; });
+        }
+        function runSketch(sec) {
+            if (sec.dataset.sketched) return;
+            sec.dataset.sketched = '1';
+            const svg = sec.querySelector('.sketch-scene');
+            if (!svg) return;
+            const paths = [...svg.querySelectorAll('.sk')];
+            const hand = svg.querySelector('.sketch-hand');
+            const handInner = svg.querySelector('.sketch-hand-inner');
+            // thứ tự: thân thiên thể → vòng → các dải → sao
+            paths.sort((a, b) => (b.classList.contains('sk-first') - a.classList.contains('sk-first')));
+            const lens = paths.map(p => { const L = p.getTotalLength(); p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = `${L}`; return L; });
+            if (SKETCH_REDUCED) { finishSketch(sec); return; }
+
+            let idx = 0, t0 = null, phase = 'move', from = { x: 1500, y: 760 }, to = null;
+            const pt = (p, l) => p.getPointAtLength(l);
+            const place = (x, y, wob) => { hand.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); handInner.setAttribute('transform', `rotate(${wob.toFixed(1)})`); };
+            hand.style.transition = 'opacity 0.3s ease';
+            hand.style.opacity = '1';
+            to = pt(paths[0], 0);
+
+            const step = ts => {
+                if (!sec.isConnected) return;
+                if (t0 === null) t0 = ts;
+                const el = ts - t0;
+                if (phase === 'move') {
+                    const dur = idx === 0 ? 480 : 150;
+                    const k = Math.min(1, el / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                    place(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e - Math.sin(k * Math.PI) * 24, -6 * Math.sin(k * Math.PI));
+                    if (k >= 1) { phase = 'draw'; t0 = ts; }
+                } else if (phase === 'draw') {
+                    const p = paths[idx], L = lens[idx];
+                    const speed = p.classList.contains('sk-star') ? 1.0 : 3.2; // px viewBox / ms
+                    const dur = Math.max(140, L / speed);
+                    const k = Math.min(1, el / dur);
+                    p.style.strokeDashoffset = `${L * (1 - k)}`;
+                    const q = pt(p, L * k);
+                    place(q.x, q.y, Math.sin(ts / 70) * 3);
+                    if (k >= 1) {
+                        idx++; t0 = ts;
+                        if (idx >= paths.length) { phase = 'leave'; from = q; to = { x: from.x + 260, y: 820 }; sec.classList.add('sketch-done'); }
+                        else { phase = 'move'; from = q; to = pt(paths[idx], 0); }
+                    }
+                } else if (phase === 'leave') {
+                    const k = Math.min(1, el / 650), e = k * k;
+                    place(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e, 8 * k);
+                    if (k >= 1) { hand.style.opacity = '0'; return; }
+                }
+                requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+        let sketchObserver = null;
+        function initSketchObserver() {
+            if (sketchObserver) sketchObserver.disconnect();
+            const secs = document.querySelectorAll('.sky-chapter');
+            if (!('IntersectionObserver' in window)) { secs.forEach(finishSketch); return; }
+            sketchObserver = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting) { runSketch(en.target); sketchObserver.unobserve(en.target); } });
+            }, { threshold: 0.35 });
+            secs.forEach(sc => sketchObserver.observe(sc));
+        }
+
+        // =====================================================================
+        // 9. RENDER ALL 10 NATURAL SKY CHAPTERS & CLEAR PARENT-CHILD TREES
+        // =====================================================================
+        function getOrderedSkies() {
+            return state.reversedOrder ? [...NATURAL_SKIES].reverse() : NATURAL_SKIES;
+        }
+
+        // Vị trí tên ngắn quanh sao: sao đầu nhánh → bên dưới, sao cuối nhánh → phía trên,
+        // sao giữa → bên phải (hoặc bên trái nếu đã sát mép phải màn hình)
+        function labelPlacement(idx, total, xPct) {
+            if (total > 1 && idx === total - 1) return 'left: 50%; top: auto; bottom: calc(100% + 6px); transform: translateX(-50%);';
+            if (idx === 0) return 'left: 50%; top: calc(100% + 6px); transform: translateX(-50%);';
+            if (xPct > 78) return 'right: calc(100% + 7px);';
+            return 'left: calc(100% + 7px);';
+        }
+
+        function renderAllSkies() {
+            const mount = document.getElementById('chapters-mount');
+            const elevator = document.getElementById('sky-elevator');
+            const orderedSkies = getOrderedSkies();
+
+            renderBranchRibbonAndSelect();
+
+            // 1. Render Right-Side 10-Sky Quick Elevator
+            elevator.innerHTML = orderedSkies.map((sky, idx) => `
+                <button
+                    type="button"
+                    data-elev-idx="${idx}"
+                    onclick="scrollToSkyIndex(${idx})"
+                    title="${esc(sky.indexLabel)} · ${esc(sky.enName)} (${esc(sky.altitude)})"
+                    class="elev-dot-btn group flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-white/15 transition text-left"
+                >
+                    <span class="w-3 h-3 rounded-full shrink-0 border border-white/50 shadow-sm transition-transform group-hover:scale-125"
+                          style="background:${sky.swatchBadge}"></span>
+                    <span class="hidden xl:inline font-mono text-[10px] opacity-80 group-hover:opacity-100">${esc(sky.altitude)}</span>
+                </button>
+            `).join('');
+
+            // 2. Render Each 660px Natural Sky Chapter
+            const mapById = getAllMilestonesMap();
+
+            mount.innerHTML = orderedSkies.map((sky, idx) => {
+                const [c0, c33, c67, c100] = sky.stops;
+                const gradCSS = `linear-gradient(180deg, ${c0} 0%, ${c33} 33%, ${c67} 67%, ${c100} 100%)`;
+
+                const inkMain = sky.isLight ? '#162238' : '#F8FAFC';
+                const inkSub = sky.isLight ? 'rgba(22, 34, 56, 0.68)' : 'rgba(248, 250, 252, 0.72)';
+                const ruleStroke = sky.isLight ? 'rgba(22, 34, 56, 0.25)' : 'rgba(248, 250, 252, 0.26)';
+
+                const skyBranches = CONSTELLATION_BRANCHES.filter(b => b.skyKey === sky.key);
+
+                // Build SVG Parent -> Child Constellation Trunks, Directional Chevrons (▶), Leader Lines & Cross-Branch Bridges
+                const svgPathsHTML = skyBranches.map(br => {
+                    const effectiveNodes = getBranchNodes(br);
+                    const pts = effectiveNodes.map(n => ({ x: n.x * 10, y: n.y * 6.6 }));
+                    let pathD = '';
+                    let arrowsHTML = '';
+
+                    for (let i = 0; i < pts.length; i++) {
+                        pathD += (i === 0 ? `M ${pts[i].x} ${pts[i].y}` : ` L ${pts[i].x} ${pts[i].y}`);
+                        if (i > 0) {
+                            const p0 = pts[i - 1];
+                            const p1 = pts[i];
+                            const mx = (p0.x + p1.x) * 0.5;
+                            const my = (p0.y + p1.y) * 0.5;
+                            const deg = Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
+                            arrowsHTML += `
+                                <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${deg.toFixed(1)})">
+                                    <polygon points="-6,-5 8,0 -6,5 -2.5,0" fill="${br.lineColor}" opacity="0.95"/>
+                                </g>
+                            `;
+                        }
+                    }
+
+                    // Dotted leader line tying the Branch Crest Banner directly to its Parent Root Star (🌱 GỐC CHA)
+                    let leaderHTML = '';
+                    if (pts.length > 0) {
+                        const lx = br.labelPos.x * 10;
+                        const ly = br.labelPos.y * 6.6 + 14;
+                        leaderHTML = `
+                            <line class="branch-leader" x1="${lx}" y1="${ly}" x2="${pts[0].x}" y2="${pts[0].y}"
+                                  stroke="${br.lineColor}" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.48"/>
+                        `;
+                    }
+
+                    // Optional cross-branch bridge (e.g. Chess #59 -> Hub #88)
+                    let crossBridgeHTML = '';
+                    if (br.connectToId && mapById.has(String(br.connectToId)) && pts.length > 0) {
+                        const target = mapById.get(String(br.connectToId));
+                        const pLast = pts[pts.length - 1];
+                        const tx = target.x * 10;
+                        const ty = target.y * 6.6;
+                        const cx = (pLast.x + tx) * 0.5 + 24;
+                        const cy = (pLast.y + ty) * 0.5 - 32;
+                        const degCross = Math.atan2(ty - cy, tx - cx) * (180 / Math.PI);
+                        const bridgeD = `M ${pLast.x} ${pLast.y} Q ${cx} ${cy} ${tx} ${ty}`;
+                        crossBridgeHTML = `
+                            <path d="${bridgeD}" fill="none" stroke="#F59E0B" stroke-width="5" opacity="0.22"/>
+                            <path d="${bridgeD}" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-dasharray="5 5"/>
+                            <g transform="translate(${((pLast.x + 2 * cx + tx) / 4).toFixed(1)}, ${((pLast.y + 2 * cy + ty) / 4).toFixed(1)}) rotate(${degCross.toFixed(1)})">
+                                <polygon points="-6,-5 8,0 -6,5 -2,0" fill="#FDE68A"/>
+                            </g>
+                        `;
+                    }
+
+                    return `
+                        <g class="branch-svg-group" data-branch-group="${esc(br.branchId)}">
+                            ${leaderHTML}
+                            <path d="${pathD}" fill="none" stroke="${br.lineColor}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+                            <path d="${pathD}" fill="none" stroke="${br.lineColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.68"/>
+                            <path d="${pathD}" fill="none" stroke="${br.lineColor}" stroke-width="2.2" class="lineage-thread"/>
+                            ${arrowsHTML}
+                            ${crossBridgeHTML}
+                        </g>
+                    `;
+                }).join('');
+
+                // Style Branch Header pill backgrounds
+                const headerBgStyle = sky.isLight
+                    ? 'rgba(255, 255, 255, 0.78)'
+                    : 'rgba(10, 20, 48, 0.74)';
+
+                // Build Clickable Branch Crest Headers (clicking opens Parent Root or highlights the branch!)
+                const branchLabelsHTML = skyBranches.map(br => {
+                    const effectiveNodes = getBranchNodes(br);
+                    const rootNode = effectiveNodes[0];
+                    const childCount = Math.max(0, effectiveNodes.length - 1);
+                    const subMeta = br.connectToId
+                        ? `${effectiveNodes.length} sự kiện ──▶ 🔗 #88`
+                        : `${effectiveNodes.length} sự kiện`;
+
+                    return `
+                        <button type="button"
+                                data-branch-group="${esc(br.branchId)}"
+                                data-hover-branch="${esc(br.branchId)}"
+                                onclick="openStarModal('${esc(rootNode.id)}')"
+                                style="left:${br.labelPos.x}%; top:${br.labelPos.y}%; background:${headerBgStyle}; border-color:${ruleStroke};"
+                                class="branch-dom-item branch-header-btn absolute -translate-x-1/2 z-[26] px-3 py-1.5 rounded-2xl backdrop-blur-md border shadow-md hover:scale-105 flex flex-col items-center text-center"
+                                title="Nhấn để mở sự kiện đầu tiên của nhánh này">
+                            <span class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap leading-tight"
+                                  style="color:${inkMain};">${esc(br.name)}</span>
+                            <span class="font-mono text-[8.5px] tracking-wide opacity-80 whitespace-nowrap"
+                                  style="color:${inkMain};">${subMeta}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // Build Interactive Parent & Child Constellation Star Nodes
+                const starNodesHTML = skyBranches.flatMap(br => {
+                    const effectiveNodes = getBranchNodes(br);
+                    return effectiveNodes.map((n, nIdx) => {
+                        const isSeen = state.seenIds.has(String(n.id));
+                        const isParentRoot = nIdx === 0;
+                        const isLatestLeaf = nIdx === effectiveNodes.length - 1 && effectiveNodes.length > 1;
+                        const orbSize = isParentRoot
+                            ? 'w-11 h-11 sm:w-12 sm:h-12'
+                            : (isLatestLeaf ? 'w-9 h-9 sm:w-10 sm:h-10' : 'w-8 h-8 sm:w-9 sm:h-9');
+
+                        const nodeBg = isParentRoot
+                            ? (sky.isLight
+                                ? 'radial-gradient(circle, #FFFDF7 0%, #FECDD3 58%, #881337 100%)'
+                                : 'radial-gradient(circle, #FFFFFF 0%, #FDE68A 55%, #1E3A8A 100%)')
+                            : (sky.isLight
+                                ? 'radial-gradient(circle, #FFFFFF 0%, #FFE4E6 62%, #162238 100%)'
+                                : 'radial-gradient(circle, #FFFFFF 0%, #FEE2CE 58%, rgba(14,35,94,0.92) 100%)');
+
+                        const ringColor = sky.isLight ? '#E11D48' : '#FEE2CE';
+
+
+                        return `
+                            <button
+                                type="button"
+                                data-star-id="${esc(n.id)}"
+                                data-branch-group="${esc(br.branchId)}"
+                                data-hover-branch="${esc(br.branchId)}"
+                                data-tt-code="${esc(n.code)}"
+                                data-tt-date="${esc(n.date)}"
+                                data-tt-branch="${esc(br.name)}"
+                                data-tt-title="${esc(n.title)}"
+                                onclick="openStarModal('${esc(n.id)}')"
+                                style="left:${n.x}%; top:${n.y}%;"
+                                class="constellation-node branch-dom-item interactive-star flex flex-col items-center group focus:outline-none"
+                            >
+                                <div class="relative ${orbSize} rounded-full flex items-center justify-center shadow-lg"
+                                     style="background:${nodeBg}; box-shadow: 0 0 20px ${sky.isLight ? 'rgba(231,141,165,0.75)' : 'rgba(254,226,206,0.75)'};">
+                                    ${isParentRoot ? `<span class="parent-crown-ring"></span>` : ''}
+                                    <span class="node-halo-ring" style="border: 1.5px solid ${ringColor};"></span>
+                                    ${n.auditWarn ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center border border-white">!</span>` : ''}
+                                </div>
+
+                                <span class="star-label" style="${labelPlacement(nIdx, effectiveNodes.length, n.x)} background:${sky.isLight ? 'rgba(255,255,255,0.82)' : 'rgba(8,16,38,0.78)'}; color:${inkMain}; border-color:${ruleStroke};">${esc(n.short || n.title)}</span>
+                            </button>
+                        `;
+                    });
+                }).join('');
+
+
+                return `
+                    <section id="sky-sec-${idx}" data-sky-key="${sky.key}" data-is-light="${sky.isLight}"
+                             class="sky-chapter" style="background: ${gradCSS}; color: ${inkMain};">
+
+                        <!-- 1. Animated Natural & Cosmic Scenery Layer -->
+                        ${getScenerySVG(sky.key)}
+
+
+
+                        <!-- 4. Constellation Branch Crest Headers + Interactive Parent/Child Stars -->
+                        <div class="constellation-stage z-[25]">
+                            <!-- Parent-Child Constellation Threads & Directional Arrows SVG (cùng khung với các ngôi sao) -->
+                            <svg viewBox="0 0 1000 660" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-[15]">
+                                ${svgPathsHTML}
+                            </svg>
+                            ${branchLabelsHTML}
+                            ${starNodesHTML}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            updateDiscoveredCounter();
+            applyBranchSpotlightDOM();
+            requestAnimationFrame(initSketchObserver);
+        }
+
+        // =====================================================================
+        // 10. MODAL & INTERACTION HANDLERS
+        // =====================================================================
+        function updateDiscoveredCounter() {
+            const mapById = getAllMilestonesMap();
+            const total = mapById.size;
+            let seenCount = 0;
+            state.seenIds.forEach(id => {
+                if (mapById.has(String(id))) {
+                    seenCount++;
+                }
+            });
+
+        }
+
+        function markStarSeen(id) {
+            const key = String(id);
+            if (!state.seenIds.has(key)) {
+                state.seenIds.add(key);
+                writeStorage(LS_SEEN_KEY, Array.from(state.seenIds));
+                updateDiscoveredCounter();
+            }
+        }
+
+        function openStarModal(id) {
+            const mapById = getAllMilestonesMap();
+            const item = mapById.get(String(id));
+            if (!item) return;
+
+            markStarSeen(item.id);
+            spawnNaturalRipple(spirit.targetX, spirit.targetY, '#FEE2CE');
+
+            const skyObj = NATURAL_SKIES.find(s => s.key === item.branchObj.skyKey);
+
+            document.getElementById('sm-code').textContent = `✦ ${item.code}`;
+            document.getElementById('sm-date').textContent = `🗓️ ${item.date}`;
+            document.getElementById('sm-sky-badge').textContent = skyObj
+                ? `${skyObj.indexLabel} · ${skyObj.enName} (${skyObj.altitude})`
+                : '';
+            document.getElementById('sm-branch').textContent = item.branchObj.name;
+            document.getElementById('sm-title').textContent = item.title;
+            document.getElementById('sm-raw').textContent = item.raw;
+
+
+            // Populate Parent -> Child Sibling Chain with clear directional arrows (──▶)
+            const effectiveNodes = getBranchNodes(item.branchObj);
+            const siblingsEl = document.getElementById('sm-siblings');
+            siblingsEl.innerHTML = effectiveNodes.map((sib, sIdx) => {
+                const isActive = String(sib.id) === String(item.id);
+                const prefix = '';
+                const arrow = sIdx < effectiveNodes.length - 1
+                    ? `<span class="text-[#FCA3A4] font-mono text-xs px-0.5">──▶</span>`
+                    : '';
+                return `
+                    <button type="button"
+                            onclick="jumpToSiblingStar('${esc(sib.id)}')"
+                            class="px-2.5 py-1 rounded-xl font-mono text-[11px] border transition ${
+                                isActive
+                                    ? 'bg-[#FEE2CE] text-[#162238] border-[#FEE2CE] font-bold'
+                                    : 'bg-white/10 text-white/85 border-white/20 hover:bg-white/20'
+                            }">
+                        ${prefix}${esc(sib.code)} (${esc(shortDate(sib.date))})
+                    </button>
+                    ${arrow}
+                `;
+            }).join('');
+
+            const auditEl = document.getElementById('sm-audit');
+            if (item.auditWarn) {
+                auditEl.textContent = item.auditText || '⚠️ Cần đối chiếu thêm ngày tháng từ biên niên sử';
+                auditEl.className = 'px-3 py-1 rounded-xl border bg-rose-500/20 border-rose-400/40 text-rose-200';
+            } else if (item.dateNote) {
+                auditEl.textContent = item.dateNote;
+                auditEl.className = 'px-3 py-1 rounded-xl border bg-[#64C5FC]/15 border-[#64C5FC]/35 text-[#B7E3FB]';
+            } else {
+                auditEl.textContent = '✦ Đã định vị trên cây gia phả 9 tầng trời tự nhiên';
+                auditEl.className = 'px-3 py-1 rounded-xl border bg-emerald-500/15 border-emerald-400/35 text-emerald-200';
+            }
+
+            document.getElementById('star-ledger-modal').classList.remove('hidden');
+        }
+
+        function jumpToSiblingStar(sibId) {
+            const el = document.querySelector(`[data-star-id="${sibId}"]`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            openStarModal(sibId);
+        }
+
+        function closeStarModal() {
+            document.getElementById('star-ledger-modal').classList.add('hidden');
+        }
+
+        // Top Bar Controls
+        function scrollToSkyIndex(idx) {
+            if (state.autoDrifting) toggleAutoDrift();
+            const sec = document.getElementById(`sky-sec-${idx}`);
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleSkyDirection() {
+            state.reversedOrder = !state.reversedOrder;
+            document.getElementById('direction-btn-label').textContent = state.reversedOrder
+                ? 'Cũ → Mới (13.8B ly → 0 m)'
+                : 'Mới → Cũ (0 m → 13.8B ly)';
+            renderAllSkies();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showNaturalToast(
+                state.reversedOrder
+                    ? 'Đã đảo chiều: Khởi hành từ Rìa Ánh Sáng 2022 (13.8 B ly) bay về Bình Minh!'
+                    : 'Đã đặt chiều: Lặn từ Bình Minh Tương Lai (0 m) về Rìa Ánh Sáng 2022!',
+                '#64C5FC'
+            );
+        }
+
+        function toggleSpiritMode() {
+            state.spiritOn = !state.spiritOn;
+            document.body.classList.toggle('spirit-cursor-on', state.spiritOn);
+            document.getElementById('spirit-cursor-root').style.display = state.spiritOn ? 'block' : 'none';
+            document.getElementById('spirit-aura-overlay').style.display = state.spiritOn ? 'block' : 'none';
+            document.getElementById('spirit-btn-label').textContent = state.spiritOn ? 'Tinh Linh: BẬT' : 'Tinh Linh: TẮT';
+        }
+
+        function toggleAutoDrift() {
+            state.autoDrifting = !state.autoDrifting;
+            document.getElementById('autodrift-icon').textContent = state.autoDrifting ? '⏸️' : '🎬';
+            document.getElementById('autodrift-label').textContent = state.autoDrifting
+                ? 'Dừng Trôi'
+                : 'Tự Động Trôi 9 Tầng Trời';
+        }
+
+        window.addEventListener('wheel', () => {
+            if (state.autoDrifting) toggleAutoDrift();
+        }, { passive: true });
+        window.addEventListener('touchstart', () => {
+            if (state.autoDrifting) toggleAutoDrift();
+        }, { passive: true });
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeStarModal();
+                if (state.lockedBranchId) {
+                    state.lockedBranchId = null;
+                    applyBranchSpotlightDOM();
+                }
+            }
+        });
+
+        // =====================================================================
+        // 11. 60FPS ADAPTIVE SPIRIT CURSOR & NATURAL ATMOSPHERIC ENGINE
+        // =====================================================================
+        const spirit = {
+            targetX: window.innerWidth * 0.52,
+            targetY: window.innerHeight * 0.36,
+            x: window.innerWidth * 0.52,
+            y: window.innerHeight * 0.36,
+            vx: 0,
+            vy: 0,
+            facing: 1,
+            buddyX: window.innerWidth * 0.52 + 26,
+            buddyY: window.innerHeight * 0.36 + 22,
+            buddyVX: 0,
+            buddyVY: 0,
+            squish: 0,
+            happy: false,
+            nextBlink: 120,
+            inLightSky: true
+        };
+
+        const ribbonPoints = [];
+        const ripples = [];
+        const dustMotes = [];
+
+        function spawnNaturalRipple(x, y, hexColor = '#FEE2CE') {
+            ripples.push({ x, y, r: 6, alpha: 0.9, color: hexColor });
+            for (let i = 0; i < 16; i++) {
+                const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+                const spd = 1.4 + Math.random() * 3.4;
+                dustMotes.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    size: 1.8 + Math.random() * 2.5,
+                    life: 1,
+                    color: i % 2 === 0 ? hexColor : '#FFFFFF'
+                });
+            }
+        }
+
+        function applySpiritContrastTheme(isLight) {
+            if (spirit.inLightSky === isLight) return;
+            spirit.inLightSky = isLight;
+            document.body.classList.toggle('in-light-sky', isLight);
+
+            const strokeHex = isLight ? '#162238' : '#FEE2CE';
+            const sparkPath = document.querySelector('#cursor-spark path');
+            if (sparkPath) {
+                sparkPath.setAttribute('fill', isLight ? '#FFFFFF' : '#FEE2CE');
+                sparkPath.setAttribute('stroke', strokeHex === '#162238' ? '#162238' : '#0D1D46');
+            }
+            document.getElementById('spirit-ring-stroke').setAttribute('stroke', isLight ? '#9F1239' : '#FEE2CE');
+        }
+
+        function initPointerTracking() {
+            const tooltip = document.getElementById('spirit-tooltip');
+            const hoverRing = document.getElementById('spirit-hover-ring');
+
+            function setTarget(cx, cy) {
+                spirit.targetX = cx;
+                spirit.targetY = cy;
+                document.documentElement.style.setProperty('--mx', cx + 'px');
+                document.documentElement.style.setProperty('--my', cy + 'px');
+            }
+
+            window.addEventListener('mousemove', e => {
+                setTarget(e.clientX, e.clientY);
+
+                // Spotlight entire Parent-Child Constellation when hovering any star or branch crest
+                const branchEl = e.target.closest('[data-hover-branch]');
+                const nextHoverBranch = branchEl ? branchEl.getAttribute('data-hover-branch') : null;
+                if (nextHoverBranch !== state.hoverBranchId) {
+                    state.hoverBranchId = nextHoverBranch;
+                    applyBranchSpotlightDOM();
+                }
+
+                const starBtn = e.target.closest('.interactive-star');
+                spirit.happy = !!starBtn;
+                if (starBtn) {
+                    hoverRing.classList.remove('opacity-0', 'scale-75');
+                    hoverRing.classList.add('opacity-100', 'scale-105');
+
+                    const starId = starBtn.getAttribute('data-star-id');
+                    if (starId) markStarSeen(starId);
+
+                    document.getElementById('tt-code').textContent = starBtn.getAttribute('data-tt-code') || '✦';
+                    document.getElementById('tt-date').textContent = starBtn.getAttribute('data-tt-date') || '';
+                    document.getElementById('tt-branch').textContent = starBtn.getAttribute('data-tt-branch') || '';
+                    document.getElementById('tt-title').textContent = starBtn.getAttribute('data-tt-title') || '';
+                    tooltip.style.opacity = '1';
+                } else {
+                    const anyInteractive = e.target.closest('button, a');
+                    if (anyInteractive) {
+                        hoverRing.classList.remove('opacity-0', 'scale-75');
+                        hoverRing.classList.add('opacity-85', 'scale-95');
+                    } else {
+                        hoverRing.classList.add('opacity-0', 'scale-75');
+                        hoverRing.classList.remove('opacity-100', 'opacity-85', 'scale-105', 'scale-95');
+                    }
+                    tooltip.style.opacity = '0';
+                }
+            }, { passive: true });
+
+            window.addEventListener('mousedown', e => {
+                setTarget(e.clientX, e.clientY);
+                spirit.squish = 1;
+                spawnNaturalRipple(e.clientX, e.clientY, spirit.inLightSky ? '#E11D48' : '#FEE2CE');
+            });
+
+            window.addEventListener('touchstart', e => {
+                if (e.touches && e.touches[0]) {
+                    setTarget(e.touches[0].clientX, e.touches[0].clientY);
+                    spawnNaturalRipple(e.touches[0].clientX, e.touches[0].clientY, '#FCA3A4');
+                }
+            }, { passive: true });
+        }
+
+        function startNaturalCosmosLoop() {
+            const fxCanvas = document.getElementById('spirit-fx-canvas');
+            const fxCtx = fxCanvas.getContext('2d');
+
+            const skyCanvas = document.getElementById('ambient-sky-canvas');
+            const skyCtx = skyCanvas.getContext('2d');
+            const worldEl = document.getElementById('cosmos-world');
+
+            const spiritRoot = document.getElementById('spirit-cursor-root');
+            const buddy = document.getElementById('star-buddy');
+            const buddyEyes = document.getElementById('buddy-eyes');
+            const buddyHappy = document.getElementById('buddy-happy-eyes');
+            const buddyMouth = document.getElementById('buddy-mouth');
+            const tooltip = document.getElementById('spirit-tooltip');
+
+            // Keep ambient sky canvas fixed to viewport for crisp 60fps rendering across 6,600px
+            skyCanvas.style.position = 'fixed';
+            skyCanvas.style.top = '0';
+            skyCanvas.style.left = '0';
+            skyCanvas.style.height = '100vh';
+
+            let vw = window.innerWidth;
+            let vh = window.innerHeight;
+            let worldH = 660 * NATURAL_SKIES.length;
+
+            function syncSizes() {
+                vw = fxCanvas.width = skyCanvas.width = window.innerWidth;
+                vh = fxCanvas.height = skyCanvas.height = window.innerHeight;
+                worldH = worldEl.offsetHeight || 660 * NATURAL_SKIES.length;
+            }
+            window.addEventListener('resize', syncSizes);
+            syncSizes();
+
+            // Ambient Particles across the 6,600px vertical climb (warm pollen/fireflies in upper skies, crisp starlight in deeper skies)
+            const skyParticles = Array.from({ length: 240 }, () => ({
+                x: Math.random() * vw,
+                y: Math.random() * 660 * NATURAL_SKIES.length,
+                r: 0.9 + Math.random() * 1.9,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: (Math.random() - 0.5) * 0.18,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.02 + Math.random() * 0.03
+            }));
+
+            let lastElevIdx = -1;
+            let frameTick = 0;
+
+            function updateActiveElevator(idx) {
+                if (idx === lastElevIdx) return;
+                lastElevIdx = idx;
+                document.querySelectorAll('.elev-dot-btn').forEach(btn => {
+                    const bIdx = Number(btn.getAttribute('data-elev-idx'));
+                    if (bIdx === idx) {
+                        btn.classList.add('bg-white/25', 'scale-105', 'font-semibold');
+                    } else {
+                        btn.classList.remove('bg-white/25', 'scale-105', 'font-semibold');
+                    }
+                });
+            }
+
+            function animateCosmosFrame() {
+                frameTick += 1;
+
+                // 1. Auto-Drift Cinema Scroll through the 10 Natural Skies
+                if (state.autoDrifting) {
+                    const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+                    if (window.scrollY < maxScroll - 2) {
+                        window.scrollBy({ top: 1.45, left: 0, behavior: 'instant' });
+                    } else {
+                        toggleAutoDrift();
+                        showNaturalToast('✨ Đã hoàn tất hành trình trôi qua 9 tầng bầu trời!', '#FEE2CE');
+                    }
+                }
+
+                // 2. Detect Active Sky Chapter & Adapt Spirit / HUD Contrast
+                const orderedSkies = getOrderedSkies();
+                const focusWorldY = window.scrollY + (state.spiritOn ? spirit.y : vh * 0.45);
+                const activeIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(focusWorldY / 660)));
+                const activeSky = orderedSkies[activeIdx] || orderedSkies[0];
+
+                if (activeSky && activeSky.isLight !== spirit.inLightSky) {
+                    applySpiritContrastTheme(activeSky.isLight);
+                }
+                updateActiveElevator(activeIdx);
+
+                // 3. Con trỏ: tia sáng bám đúng vị trí chuột, Bé Sao bay theo có độ trễ mềm
+                spirit.vx = spirit.targetX - spirit.x;
+                spirit.vy = spirit.targetY - spirit.y;
+                spirit.x = spirit.targetX;
+                spirit.y = spirit.targetY;
+
+                if (state.spiritOn) {
+                    spiritRoot.style.transform = `translate3d(${spirit.x.toFixed(1)}px, ${spirit.y.toFixed(1)}px, 0)`;
+
+                    // Lò xo nhẹ: Bé Sao đậu chéo dưới-phải con trỏ
+                    const goalX = spirit.x + 26;
+                    const goalY = spirit.y + 24;
+                    spirit.buddyVX = (spirit.buddyVX + (goalX - spirit.buddyX) * 0.09) * 0.72;
+                    spirit.buddyVY = (spirit.buddyVY + (goalY - spirit.buddyY) * 0.09) * 0.72;
+                    spirit.buddyX += spirit.buddyVX;
+                    spirit.buddyY += spirit.buddyVY;
+
+                    const bob = Math.sin(frameTick * 0.07) * 2.6;
+                    const tilt = Math.max(-24, Math.min(24, spirit.buddyVX * 2.2)) + Math.sin(frameTick * 0.035) * 4;
+                    spirit.squish *= 0.85;
+                    const sx = 1 + spirit.squish * 0.22;
+                    const sy = 1 - spirit.squish * 0.22;
+                    const happyScale = spirit.happy ? 1.12 : 1;
+                    buddy.style.transform = `translate(${(spirit.buddyX - spirit.x).toFixed(1)}px, ${(spirit.buddyY - spirit.y + bob).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${(sx * happyScale).toFixed(3)}, ${(sy * happyScale).toFixed(3)})`;
+
+                    // Chớp mắt ngẫu nhiên, mắt cười khi rê vào ngôi sao
+                    buddyHappy.style.display = spirit.happy ? 'block' : 'none';
+                    buddyEyes.style.display = spirit.happy ? 'none' : 'block';
+                    buddyMouth.setAttribute('d', spirit.happy ? 'M28.5 36 Q32 41.5 35.5 36 Z' : 'M29.5 36.5 Q32 39.2 34.5 36.5');
+                    buddyMouth.setAttribute('fill', spirit.happy ? '#E78DA5' : 'none');
+                    spirit.nextBlink -= 1;
+                    if (spirit.nextBlink <= 0) spirit.nextBlink = 150 + Math.random() * 180;
+                    buddyEyes.style.transform = spirit.nextBlink < 7 ? 'scaleY(0.12)' : 'scaleY(1)';
+
+                    // Record stardust ribbon trail point
+                    ribbonPoints.push({ x: spirit.buddyX, y: spirit.buddyY + 4, life: 1 });
+                    if (ribbonPoints.length > 16) ribbonPoints.shift();
+                }
+
+                // Keep hover tooltip neatly inside viewport bounds
+                if (tooltip.style.opacity === '1') {
+                    const ttX = spirit.x + 330 > vw ? Math.max(12, spirit.x - 290) : spirit.x + 52;
+                    const ttY = spirit.y + 135 > vh ? Math.max(12, spirit.y - 115) : spirit.y + 18;
+                    tooltip.style.transform = `translate3d(${ttX.toFixed(0)}px, ${ttY.toFixed(0)}px, 0)`;
+                }
+
+                // 4. Render Spirit Ribbon, Click Ripples & Sparks on FX Canvas
+                fxCtx.clearRect(0, 0, vw, vh);
+
+                if (state.spiritOn && ribbonPoints.length > 2) {
+                    for (let i = 1; i < ribbonPoints.length; i++) {
+                        const p0 = ribbonPoints[i - 1];
+                        const p1 = ribbonPoints[i];
+                        p0.life *= 0.93;
+                        const ratio = i / ribbonPoints.length;
+                        fxCtx.beginPath();
+                        fxCtx.moveTo(p0.x, p0.y);
+                        fxCtx.lineTo(p1.x, p1.y);
+                        fxCtx.strokeStyle = spirit.inLightSky
+                            ? `rgba(231, 141, 165, ${(ratio * 0.45 * p0.life).toFixed(3)})`
+                            : `rgba(254, 226, 206, ${(ratio * 0.52 * p0.life).toFixed(3)})`;
+                        fxCtx.lineWidth = ratio * 3.8;
+                        fxCtx.lineCap = 'round';
+                        fxCtx.stroke();
+                    }
+                }
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 2.6;
+                    rp.alpha *= 0.92;
+                    if (rp.alpha < 0.03) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.beginPath();
+                    fxCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    fxCtx.strokeStyle = rp.color;
+                    fxCtx.globalAlpha = rp.alpha;
+                    fxCtx.lineWidth = 1.8;
+                    fxCtx.stroke();
+                    fxCtx.globalAlpha = 1;
+                }
+
+                for (let i = dustMotes.length - 1; i >= 0; i--) {
+                    const m = dustMotes[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.vx *= 0.95;
+                    m.vy = m.vy * 0.95 - 0.03;
+                    m.life -= 0.028;
+                    if (m.life <= 0) {
+                        dustMotes.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.beginPath();
+                    fxCtx.arc(m.x, m.y, m.size * m.life, 0, Math.PI * 2);
+                    fxCtx.fillStyle = m.color;
+                    fxCtx.globalAlpha = m.life;
+                    fxCtx.fill();
+                    fxCtx.globalAlpha = 1;
+                }
+
+                // 5. Render Ambient Sky Particles (Warm Dawn Motes -> Deep Cosmic Stars) reacting to Spirit Lantern
+                skyCtx.clearRect(0, 0, vw, vh);
+                const scrollY = window.scrollY;
+
+                for (let i = 0; i < skyParticles.length; i++) {
+                    const p = skyParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.phase += p.speed;
+
+                    if (p.x < 0) p.x += vw;
+                    if (p.x > vw) p.x -= vw;
+                    if (p.y < 0) p.y += worldH;
+                    if (p.y > worldH) p.y -= worldH;
+
+                    const sy = p.y - scrollY;
+                    if (sy < -24 || sy > vh + 24) continue;
+
+                    // Gentle attraction & illumination near Spirit Lantern
+                    let boost = 0;
+                    if (state.spiritOn) {
+                        const dSpirit = Math.hypot(p.x - spirit.x, sy - spirit.y);
+                        if (dSpirit < 155) {
+                            boost = (1 - dSpirit / 155) * 0.55;
+                            p.x += (spirit.x - p.x) * 0.006;
+                            p.y += ((spirit.y + scrollY) - p.y) * 0.006;
+                        }
+                    }
+
+                    const pChapterIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(p.y / 660)));
+                    const pSky = orderedSkies[pChapterIdx];
+                    const twinkle = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(p.phase)) + boost;
+
+                    skyCtx.beginPath();
+                    skyCtx.arc(p.x, sy, p.r + boost * 1.4, 0, Math.PI * 2);
+                    skyCtx.fillStyle = (pSky && pSky.isLight)
+                        ? `rgba(255, 252, 245, ${Math.min(0.95, twinkle).toFixed(2)})`
+                        : `rgba(254, 226, 206, ${Math.min(0.95, twinkle).toFixed(2)})`;
+                    skyCtx.fill();
+                }
+
+                requestAnimationFrame(animateCosmosFrame);
+            }
+
+            requestAnimationFrame(animateCosmosFrame);
+        }
+
+        // Bootstrap on Window Load
+        window.onload = function () {
+            renderAllSkies();
+            initBranchRibbonScroll();
+            initPointerTracking();
+            startNaturalCosmosLoop();
+
+            // Điện thoại / máy tính bảng: tắt Tinh Linh con trỏ, ẩn thước màu & thanh nhánh để nhường chỗ cho chòm sao
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (!finePointer && state.spiritOn) toggleSpiritMode();
+            if (window.innerWidth < 768) {
+                if (state.branchDrawerOpen) toggleBranchDrawer();
+            } else {
+                toggleBranchDrawer(); toggleBranchDrawer(); // đồng bộ nhãn số nhánh
+            }
+        };
+    </script>
+</body>
+</html>
