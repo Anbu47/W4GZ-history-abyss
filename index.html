@@ -74,7 +74,7 @@
         .sky-chapter {
             position: relative;
             width: 100%;
-            height: 660px;
+            height: max(660px, 100vh); /* phủ kín màn hình desktop */
             overflow: hidden;
         }
 
@@ -3152,7 +3152,7 @@
             // Ambient Particles across the 6,600px vertical climb (warm pollen/fireflies in upper skies, crisp starlight in deeper skies)
             const skyParticles = Array.from({ length: 240 }, () => ({
                 x: Math.random() * vw,
-                y: Math.random() * 660 * NATURAL_SKIES.length,
+                y: Math.random() * worldH,
                 r: 0.9 + Math.random() * 1.9,
                 vx: (Math.random() - 0.5) * 0.22,
                 vy: (Math.random() - 0.5) * 0.18,
@@ -3193,7 +3193,7 @@
                 // 2. Detect Active Sky Chapter & Adapt Spirit / HUD Contrast
                 const orderedSkies = getOrderedSkies();
                 const focusWorldY = window.scrollY + (state.spiritOn ? spirit.y : vh * 0.45);
-                const activeIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(focusWorldY / 660)));
+                const activeIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(focusWorldY / (worldH / NATURAL_SKIES.length))));
                 const activeSky = orderedSkies[activeIdx] || orderedSkies[0];
 
                 if (activeSky && activeSky.isLight !== spirit.inLightSky) {
@@ -3328,7 +3328,7 @@
                         }
                     }
 
-                    const pChapterIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(p.y / 660)));
+                    const pChapterIdx = Math.max(0, Math.min(orderedSkies.length - 1, Math.floor(p.y / (worldH / NATURAL_SKIES.length))));
                     const pSky = orderedSkies[pChapterIdx];
                     const twinkle = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(p.phase)) + boost;
 
